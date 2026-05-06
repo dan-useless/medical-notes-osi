@@ -2,1544 +2,626 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OI vs OSI — Study Notes | Dr. Rhea Alex</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>OI vs OSI Study Notes | Dr. Rhea Alex</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
-
-  :root {
-    --ink: #1a1a2e;
-    --ink-soft: #3d3d5c;
-    --ink-muted: #6b6b8a;
-    --page: #fafaf8;
-    --page-warm: #f4f2ed;
-    --accent: #2d5a8e;
-    --accent-light: #e8f0f9;
-    --accent-soft: #b8d0ee;
-    --red: #c0392b;
-    --red-light: #fdf0ee;
-    --green: #1a6b3c;
-    --green-light: #eaf4ef;
-    --orange: #b5520a;
-    --orange-light: #fdf4ec;
-    --purple: #5c3d8f;
-    --purple-light: #f0ecf8;
-    --gold: #8a6914;
-    --gold-light: #fdf8e8;
-    --border: #e2dfd8;
-    --shadow: 0 2px 12px rgba(26,26,46,0.08);
-    --shadow-lg: 0 8px 32px rgba(26,26,46,0.12);
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--page);
-    color: var(--ink);
-    font-size: 15px;
-    line-height: 1.7;
-  }
-
-  /* ── HEADER ── */
-  header {
-    background: var(--ink);
-    color: white;
-    padding: 2rem 1.5rem 1.8rem;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
-  }
-  header h1 {
-    font-family: 'Lora', serif;
-    font-size: clamp(1.1rem, 3.5vw, 1.5rem);
-    font-weight: 700;
-    line-height: 1.3;
-    color: #fff;
-  }
-  header p {
-    font-size: 0.78rem;
-    color: #9aa5c4;
-    margin-top: 0.3rem;
-    letter-spacing: 0.03em;
-  }
-  .header-badge {
-    display: inline-block;
-    background: var(--accent);
-    color: white;
-    font-size: 0.68rem;
-    font-weight: 600;
-    padding: 0.2rem 0.6rem;
-    border-radius: 20px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 0.5rem;
-  }
-
-  /* ── SEARCH ── */
-  .search-bar {
-    padding: 0.8rem 1.5rem;
-    background: var(--page-warm);
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 89px;
-    z-index: 99;
-  }
-  .search-bar input {
-    width: 100%;
-    padding: 0.6rem 1rem;
-    border: 1.5px solid var(--border);
-    border-radius: 8px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.9rem;
-    background: white;
-    color: var(--ink);
-    outline: none;
-    transition: border-color 0.2s;
-  }
-  .search-bar input:focus { border-color: var(--accent); }
-
-  /* ── NAV ── */
-  .toc {
-    background: var(--page-warm);
-    border-bottom: 1px solid var(--border);
-    padding: 0;
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: none;
-  }
-  .toc::-webkit-scrollbar { display: none; }
-  .toc-inner {
-    display: flex;
-    gap: 0;
-    padding: 0 1rem;
-  }
-  .toc a {
-    display: inline-block;
-    padding: 0.7rem 1rem;
-    font-size: 0.78rem;
-    font-weight: 600;
-    color: var(--ink-muted);
-    text-decoration: none;
-    border-bottom: 2.5px solid transparent;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    transition: all 0.2s;
-  }
-  .toc a:hover, .toc a.active {
-    color: var(--accent);
-    border-bottom-color: var(--accent);
-  }
-
-  /* ── LAYOUT ── */
-  main { max-width: 860px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
-
-  /* ── SECTION HEADERS ── */
-  .section-title {
-    font-family: 'Lora', serif;
-    font-size: clamp(1.2rem, 4vw, 1.6rem);
-    font-weight: 700;
-    color: var(--ink);
-    margin: 2.5rem 0 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--accent);
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-  }
-  .section-num {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px; height: 28px;
-    background: var(--accent);
-    color: white;
-    border-radius: 50%;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.78rem;
-    font-weight: 500;
-    flex-shrink: 0;
-  }
-
-  /* ── CARDS ── */
-  .card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.2rem 1.3rem;
-    margin-bottom: 1rem;
-    box-shadow: var(--shadow);
-  }
-  .card-title {
-    font-family: 'Lora', serif;
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 0.6rem;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-  .card p, .card li { font-size: 0.88rem; line-height: 1.65; color: var(--ink-soft); }
-  .card ul, .card ol { padding-left: 1.3rem; }
-  .card li { margin-bottom: 0.3rem; }
-
-  /* ── SLIDE NOTES ── */
-  .slide-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    margin-bottom: 1rem;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-  }
-  .slide-header {
-    background: var(--accent);
-    color: white;
-    padding: 0.8rem 1.2rem;
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    cursor: pointer;
-    user-select: none;
-  }
-  .slide-num {
-    background: rgba(255,255,255,0.2);
-    border-radius: 6px;
-    padding: 0.1rem 0.5rem;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.75rem;
-    font-weight: 500;
-    flex-shrink: 0;
-  }
-  .slide-title-text {
-    font-family: 'Lora', serif;
-    font-size: 0.92rem;
-    font-weight: 600;
-    flex: 1;
-  }
-  .slide-toggle {
-    font-size: 1rem;
-    transition: transform 0.2s;
-    flex-shrink: 0;
-  }
-  .slide-toggle.open { transform: rotate(90deg); }
-  .slide-body {
-    padding: 1.1rem 1.3rem;
-    display: none;
-  }
-  .slide-body.open { display: block; }
-  .slide-body h4 {
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-muted);
-    margin: 0.9rem 0 0.4rem;
-  }
-  .slide-body h4:first-child { margin-top: 0; }
-  .slide-body p, .slide-body li { font-size: 0.87rem; line-height: 1.65; color: var(--ink-soft); }
-  .slide-body ul, .slide-body ol { padding-left: 1.3rem; }
-  .slide-body li { margin-bottom: 0.3rem; }
-
-  /* ── BOXES ── */
-  .box {
-    border-radius: 8px;
-    padding: 0.85rem 1rem;
-    margin: 0.7rem 0;
-    font-size: 0.87rem;
-    line-height: 1.6;
-  }
-  .box-blue { background: var(--accent-light); border-left: 3px solid var(--accent); color: var(--ink-soft); }
-  .box-red { background: var(--red-light); border-left: 3px solid var(--red); color: var(--ink-soft); }
-  .box-green { background: var(--green-light); border-left: 3px solid var(--green); color: var(--ink-soft); }
-  .box-orange { background: var(--orange-light); border-left: 3px solid var(--orange); color: var(--ink-soft); }
-  .box-purple { background: var(--purple-light); border-left: 3px solid var(--purple); color: var(--ink-soft); }
-  .box-gold { background: var(--gold-light); border-left: 3px solid var(--gold); color: var(--ink-soft); }
-  .box strong { color: var(--ink); font-weight: 600; }
-
-  /* ── Q&A ── */
-  .qa-card {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 0.8rem;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-  }
-  .qa-q {
-    padding: 0.85rem 1.1rem;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--ink);
-    cursor: pointer;
-    display: flex;
-    align-items: flex-start;
-    gap: 0.6rem;
-    background: var(--page-warm);
-    user-select: none;
-  }
-  .qa-icon { color: var(--red); font-size: 0.9rem; flex-shrink: 0; margin-top: 0.1rem; }
-  .qa-a {
-    padding: 0.85rem 1.1rem;
-    font-size: 0.86rem;
-    line-height: 1.65;
-    color: var(--ink-soft);
-    border-top: 1px solid var(--border);
-    display: none;
-    background: white;
-  }
-  .qa-a.open { display: block; }
-  .qa-a ul { padding-left: 1.3rem; }
-  .qa-a li { margin-bottom: 0.3rem; }
-
-  /* ── FORMULA ── */
-  .formula-box {
-    background: var(--ink);
-    color: #e8f0f9;
-    border-radius: 10px;
-    padding: 1rem 1.2rem;
-    margin: 0.7rem 0;
-    font-family: 'DM Mono', monospace;
-    font-size: 0.9rem;
-    line-height: 1.8;
-  }
-  .formula-box .label {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #9aa5c4;
-    margin-bottom: 0.4rem;
-  }
-  .formula-box .eq { color: #7dd3fc; font-weight: 500; }
-  .formula-box .comment { color: #6b7280; font-size: 0.78rem; }
-
-  /* ── TABLE ── */
-  .table-wrap { overflow-x: auto; margin: 0.7rem 0; border-radius: 8px; border: 1px solid var(--border); }
-  table { width: 100%; border-collapse: collapse; font-size: 0.82rem; background: white; }
-  th {
-    background: var(--accent);
-    color: white;
-    padding: 0.55rem 0.8rem;
-    text-align: left;
-    font-weight: 600;
-    font-size: 0.78rem;
-    letter-spacing: 0.03em;
-  }
-  td {
-    padding: 0.5rem 0.8rem;
-    border-bottom: 1px solid var(--border);
-    color: var(--ink-soft);
-    vertical-align: top;
-  }
-  tr:last-child td { border-bottom: none; }
-  tr:nth-child(even) td { background: #fafaf8; }
-  td strong { color: var(--ink); }
-
-  /* ── TAGS ── */
-  .tag {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 600;
-    padding: 0.15rem 0.5rem;
-    border-radius: 20px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-right: 0.3rem;
-    margin-bottom: 0.2rem;
-  }
-  .tag-blue { background: var(--accent-light); color: var(--accent); }
-  .tag-red { background: var(--red-light); color: var(--red); }
-  .tag-green { background: var(--green-light); color: var(--green); }
-  .tag-orange { background: var(--orange-light); color: var(--orange); }
-  .tag-purple { background: var(--purple-light); color: var(--purple); }
-
-  /* ── CHEATSHEET ── */
-  .cheat-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.7rem;
-    margin: 0.7rem 0;
-  }
-  @media (max-width: 500px) { .cheat-grid { grid-template-columns: 1fr; } }
-  .cheat-item {
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 0.7rem 0.9rem;
-    font-size: 0.83rem;
-  }
-  .cheat-item .ci-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 0.2rem; }
-  .cheat-item .ci-val { font-weight: 600; color: var(--ink); font-size: 0.9rem; }
-  .cheat-item .ci-note { font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.1rem; }
-
-  /* ── EXPAND ALL ── */
-  .expand-btn {
-    display: inline-block;
-    padding: 0.4rem 0.9rem;
-    background: var(--accent-light);
-    color: var(--accent);
-    border: 1px solid var(--accent-soft);
-    border-radius: 6px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    cursor: pointer;
-    margin-bottom: 0.8rem;
-    letter-spacing: 0.02em;
-    user-select: none;
-    transition: background 0.2s;
-  }
-  .expand-btn:hover { background: var(--accent-soft); }
-
-  /* ── STUDY TIP ── */
-  .tip-strip {
-    background: linear-gradient(135deg, #1a1a2e 0%, #2d5a8e 100%);
-    color: white;
-    border-radius: 10px;
-    padding: 1rem 1.2rem;
-    margin: 0.8rem 0;
-    font-size: 0.86rem;
-    line-height: 1.6;
-  }
-  .tip-strip strong { color: #7dd3fc; }
-
-  /* ── HIGHLIGHT ── */
-  mark { background: #fef9c3; color: var(--ink); border-radius: 2px; padding: 0 2px; }
-
-  /* ── DIVIDER ── */
-  hr { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
-
-  /* ── FOOTER ── */
-  footer {
-    text-align: center;
-    padding: 1.5rem;
-    font-size: 0.75rem;
-    color: var(--ink-muted);
-    border-top: 1px solid var(--border);
-    margin-top: 2rem;
-  }
-
-  /* ── RESPONSIVE ── */
-  @media (max-width: 600px) {
-    main { padding: 1rem 0.8rem 4rem; }
-    .card { padding: 1rem; }
-    .slide-body { padding: 1rem; }
-  }
-
-  /* ── SEARCH HIGHLIGHT ── */
-  .search-hidden { display: none !important; }
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{--navy:#1e3a5f;--blue:#2563eb;--blue-l:#eff6ff;--blue-m:#bfdbfe;--ink:#111827;--ink2:#374151;--ink3:#6b7280;--bg:#f9fafb;--sur:#fff;--bd:#e5e7eb;--red:#dc2626;--red-l:#fef2f2;--grn:#16a34a;--grn-l:#f0fdf4;--amb:#d97706;--amb-l:#fffbeb;--pur:#7c3aed;--pur-l:#f5f3ff}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+/* HEADER */
+.hdr{background:var(--navy);padding:14px 16px 12px;position:sticky;top:0;z-index:50}
+.hdr-badge{display:inline-block;background:rgba(255,255,255,.15);color:#93c5fd;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:20px;margin-bottom:5px}
+.hdr h1{font-size:15px;font-weight:700;color:#fff;line-height:1.35}
+.hdr-sub{font-size:11px;color:#93c5fd;margin-top:2px}
+/* SEARCH */
+.srch{background:var(--sur);border-bottom:1px solid var(--bd);padding:9px 14px;position:sticky;top:65px;z-index:49}
+.srch-inner{position:relative}
+.srch input{width:100%;font-family:'Inter',sans-serif;font-size:14px;padding:9px 12px 9px 34px;border:1.5px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+.srch input:focus{border-color:var(--blue)}
+.srch-ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink3);font-size:13px;pointer-events:none}
+/* TABS */
+.tabs{background:var(--sur);border-bottom:1px solid var(--bd);display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:sticky;top:116px;z-index:48}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:10px 13px;font-size:12px;font-weight:600;color:var(--ink3);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;display:block;-webkit-tap-highlight-color:transparent}
+.tab.act{color:var(--blue);border-bottom-color:var(--blue)}
+/* MAIN */
+main{padding:12px 14px 80px;max-width:640px;margin:0 auto}
+/* SECTION HEAD */
+.sh{display:flex;align-items:center;gap:8px;margin:20px 0 10px}
+.sn{width:24px;height:24px;background:var(--blue);color:#fff;border-radius:50%;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sh h2{font-size:16px;font-weight:700;color:var(--ink)}
+/* CARDS */
+.card{background:var(--sur);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:10px}
+.ct{font-size:13px;font-weight:700;color:var(--blue);margin-bottom:8px}
+.card p,.card li{font-size:13px;line-height:1.65;color:var(--ink2)}
+.card ul,.card ol{padding-left:18px}
+.card li{margin-bottom:4px}
+.card h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin:10px 0 4px}
+.card h4:first-child{margin-top:0}
+/* GLANCE */
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.gi{background:var(--sur);border:1px solid var(--bd);border-radius:8px;padding:10px 12px}
+.gl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:2px}
+.gv{font-size:13px;font-weight:700;color:var(--ink);line-height:1.3}
+.gn{font-size:11px;color:var(--ink3);margin-top:2px;line-height:1.3}
+/* BOXES */
+.box{border-radius:8px;padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.6;border-left:3px solid}
+.box strong{font-weight:600}
+.bb{background:var(--blue-l);border-color:var(--blue);color:var(--ink2)}
+.br{background:var(--red-l);border-color:var(--red);color:var(--ink2)}
+.bg{background:var(--grn-l);border-color:var(--grn);color:var(--ink2)}
+.ba{background:var(--amb-l);border-color:var(--amb);color:var(--ink2)}
+.bp{background:var(--pur-l);border-color:var(--pur);color:var(--ink2)}
+/* FORMULA */
+.fm{background:#0f172a;border-radius:8px;padding:12px 14px;margin:8px 0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.8}
+.fl{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#64748b;margin-bottom:4px}
+.fe{color:#7dd3fc;font-weight:500}
+.fn{color:#475569;font-size:11px}
+/* TABLE */
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:8px;border:1px solid var(--bd);margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:12px;background:var(--sur);min-width:300px}
+th{background:var(--navy);color:#fff;padding:8px 10px;text-align:left;font-size:11px;font-weight:600;white-space:nowrap}
+td{padding:7px 10px;border-bottom:1px solid var(--bd);color:var(--ink2);font-size:12px;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--bg)}
+/* SLIDES */
+.sc{background:var(--sur);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.shd{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;background:var(--navy);-webkit-tap-highlight-color:transparent;user-select:none}
+.snum{background:rgba(255,255,255,.18);color:#93c5fd;border-radius:6px;padding:2px 7px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;flex-shrink:0}
+.stit{font-size:13px;font-weight:600;color:#fff;flex:1;line-height:1.3}
+.sarr{color:#93c5fd;font-size:11px;flex-shrink:0;transition:transform .2s}
+.sarr.o{transform:rotate(90deg)}
+.sbd{padding:14px;display:none;border-top:1px solid var(--bd)}
+.sbd.o{display:block}
+.sbd h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin:12px 0 5px}
+.sbd h4:first-child{margin-top:0}
+.sbd p,.sbd li{font-size:13px;line-height:1.65;color:var(--ink2)}
+.sbd ul,.sbd ol{padding-left:18px}
+.sbd li{margin-bottom:4px}
+/* QA */
+.qa{background:var(--sur);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;overflow:hidden}
+.qq{padding:13px 14px;font-size:13px;font-weight:600;color:var(--ink);display:flex;align-items:flex-start;gap:8px;cursor:pointer;background:var(--bg);-webkit-tap-highlight-color:transparent;user-select:none;line-height:1.45}
+.qb{flex-shrink:0;background:var(--red);color:#fff;font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;margin-top:1px;letter-spacing:.03em}
+.qa-a{padding:12px 14px;font-size:13px;line-height:1.65;color:var(--ink2);border-top:1px solid var(--bd);display:none;background:var(--sur)}
+.qa-a.o{display:block}
+.qa-a ul{padding-left:18px}
+.qa-a li{margin-bottom:4px}
+/* MISC */
+.cat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin:16px 0 6px;padding-left:2px}
+.ebtn{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;background:var(--blue-l);color:var(--blue);border:1px solid var(--blue-m);border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;margin-bottom:10px;-webkit-tap-highlight-color:transparent}
+.tag{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px;margin:2px 3px 2px 0;text-transform:uppercase;letter-spacing:.04em}
+.tb{background:var(--blue-l);color:var(--blue)}.tg{background:var(--grn-l);color:var(--grn)}.ta{background:var(--amb-l);color:var(--amb)}.tp{background:var(--pur-l);color:var(--pur)}
+.tip{background:var(--navy);color:#e0e7ff;border-radius:8px;padding:12px 14px;font-size:13px;line-height:1.6;margin:8px 0}
+.tip strong{color:#93c5fd}
+.ci{background:var(--sur);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;margin-bottom:6px}
+.ci-l{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin-bottom:2px}
+.ci-v{font-size:15px;font-weight:700;color:var(--ink)}
+.ci-n{font-size:12px;color:var(--ink3);margin-top:2px}
+.ol{border-bottom:1px solid var(--bd);padding:9px 0;font-size:13px;color:var(--ink2);display:flex;gap:8px;line-height:1.5}
+.ol strong{color:var(--ink);font-weight:600;flex-shrink:0}
+.ol:last-child{border-bottom:none}
+.hidden{display:none!important}
+.stb{position:fixed;bottom:20px;right:16px;width:40px;height:40px;background:var(--navy);color:#fff;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer;opacity:0;transition:opacity .2s;z-index:99;-webkit-tap-highlight-color:transparent;border:none}
+.stb.v{opacity:1}
+footer{text-align:center;padding:20px 16px;font-size:11px;color:var(--ink3);border-top:1px solid var(--bd);margin-top:10px;line-height:1.6}
+@media(min-width:540px){main{padding:16px 20px 80px}.gg{grid-template-columns:1fr 1fr 1fr}.card p,.card li,.sbd p,.sbd li,.qq,.qa-a{font-size:14px}.ct,.stit{font-size:14px}table{font-size:13px}th{font-size:12px}td{font-size:13px}.fm{font-size:14px}}
 </style>
 </head>
 <body>
+<div class="hdr">
+  <div class="hdr-badge">MD Paediatrics · KIMS Karad</div>
+  <h1>OI vs OSI in Ventilated Neonates</h1>
+  <div class="hdr-sub">Dr. Rhea Alex · JR 1 · Guide: Dr. Anil Bhoi</div>
+</div>
+<div class="srch">
+  <div class="srch-inner">
+    <span class="srch-ic">🔍</span>
+    <input type="text" id="si" placeholder="Search slides, Q&amp;A, topics…" oninput="doS(this.value)" autocomplete="off" autocorrect="off" spellcheck="false">
+  </div>
+</div>
+<div class="tabs" id="tabs">
+  <a class="tab act" href="#ov" onclick="setT(this)">Overview</a>
+  <a class="tab" href="#bg" onclick="setT(this)">Background</a>
+  <a class="tab" href="#fm" onclick="setT(this)">Formulae</a>
+  <a class="tab" href="#sl" onclick="setT(this)">Slides</a>
+  <a class="tab" href="#lt" onclick="setT(this)">Literature</a>
+  <a class="tab" href="#st" onclick="setT(this)">Statistics</a>
+  <a class="tab" href="#qa" onclick="setT(this)">Q &amp; A</a>
+  <a class="tab" href="#ch" onclick="setT(this)">Cheatsheet</a>
+</div>
+<main>
 
-<header>
-  <div class="header-badge">MD Paediatrics · KIMS Karad</div>
-  <h1>OI vs OSI in Ventilated Neonates<br>— Complete Study Notes</h1>
-  <p>Dr. Rhea Alex · JR 1 · Guide: Dr. Anil Bhoi · All sources integrated</p>
-</header>
+<!-- OVERVIEW -->
+<section id="ov">
+<div class="sh"><span class="sn">★</span><h2>Study at a Glance</h2></div>
+<div class="gg">
+  <div class="gi"><div class="gl">Study Design</div><div class="gv">Prospective Observational</div><div class="gn">Tertiary NICU, KIMS Karad</div></div>
+  <div class="gi"><div class="gl">Sample Size</div><div class="gv">46–55 neonates</div><div class="gn">&gt;28 wk gestation</div></div>
+  <div class="gi"><div class="gl">Duration</div><div class="gv">18 months</div><div class="gn">KIMS Karad NICU</div></div>
+  <div class="gi"><div class="gl">Primary Objective</div><div class="gv">OI ↔ OSI Correlation</div><div class="gn">Pearson r + regression</div></div>
+  <div class="gi"><div class="gl">Secondary Objective</div><div class="gv">OSI cutoff for severe HRF</div><div class="gn">ROC curve analysis</div></div>
+  <div class="gi"><div class="gl">Population</div><div class="gv">Preterm &amp; Term</div><div class="gn">28–37+ wk GA, intubated</div></div>
+</div>
+<div class="box bb"><strong>Core Question:</strong> Can OSI (non-invasive, SpO₂-based) replace OI (invasive, ABG-based) to monitor severity of hypoxemic respiratory failure in ventilated neonates?</div>
+<div class="box bg"><strong>Why it matters:</strong> In Indian NICUs, serial ABG is painful, costly, and risks arterial complications. Pulse oximetry is universally available. A validated OSI cutoff enables continuous, non-invasive HRF monitoring.</div>
+</section>
 
-<div class="search-bar">
-  <input type="text" id="searchInput" placeholder="🔍  Search notes, Q&A, slides…" oninput="doSearch(this.value)">
+<!-- BACKGROUND -->
+<section id="bg">
+<div class="sh"><span class="sn">1</span><h2>Background &amp; Concepts</h2></div>
+<div class="card">
+  <div class="ct">📋 Hypoxemic Respiratory Failure (HRF)</div>
+  <p>Inadequate oxygenation + poor ventilation → progressive respiratory and metabolic acidosis. Seen in <strong>RDS, MAS, PPHN, CDH, neonatal pneumonia</strong>.</p>
+  <p style="margin-top:6px">Incidence: 7–8% live births | 30% preterm | 20% post-term | 4% term</p>
+</div>
+<div class="card">
+  <div class="ct">📊 HRF Severity Classification (OI-based)</div>
+  <div class="tw"><table><tr><th>Severity</th><th>OI</th><th>P/F Ratio</th></tr><tr><td><strong>Mild</strong></td><td>&lt;15</td><td>&gt;200</td></tr><tr><td><strong>Moderate</strong></td><td>15–25</td><td>100–200</td></tr><tr><td><strong>Severe</strong></td><td>25–40</td><td>&lt;100</td></tr><tr><td><strong>Very Severe</strong></td><td>&gt;40</td><td>—</td></tr></table></div>
+  <p style="font-size:12px;color:var(--ink3);margin-top:6px">ALI: P/F ≤300 | ARDS: P/F ≤200 (Berlin Definition)</p>
+</div>
+<div class="card">
+  <div class="ct">⚗️ Why OI is Gold Standard</div>
+  <ul>
+    <li>Incorporates <strong>MAP</strong> — reflects ventilatory support intensity better than P/F ratio alone</li>
+    <li>Guides: HFOV initiation, iNO therapy, surfactant response, ECMO candidacy, mortality prediction</li>
+    <li><strong>Limitation:</strong> Requires arterial sampling — hematoma, arterial spasm, thrombosis, embolism, limb ischemia, osteomyelitis, iatrogenic anemia</li>
+  </ul>
+</div>
+<div class="card">
+  <div class="ct">💡 Why OSI is a Strong Candidate</div>
+  <ul>
+    <li>SpO₂ linearly correlates with PaO₂ in the <strong>middle portion of the O₂-Hb dissociation curve</strong> (SpO₂ 70–98%) — where most ventilated neonates operate</li>
+    <li>Non-invasive, continuous, real-time monitoring</li>
+    <li>Pulse oximeters available even in resource-limited settings</li>
+  </ul>
+  <div class="box br" style="margin-top:8px"><strong>Plateau Effect (Key Limitation):</strong> SpO₂ approaches 100% → OSI levels off while OI may keep rising. OSI only valid when SpO₂ &lt;98%.</div>
+  <div class="box ba"><strong>Confounders:</strong> pH, temperature, PaCO₂, 2,3-DPG, fetal Hb (HbF) can shift the O₂-Hb curve — altering SpO₂/PaO₂ ratio independent of OI/OSI.</div>
+</div>
+</section>
+
+<!-- FORMULAE -->
+<section id="fm">
+<div class="sh"><span class="sn">2</span><h2>Formulae &amp; Derivations</h2></div>
+<div class="fm"><div class="fl">Oxygenation Index (OI)</div><div class="fe">OI = (FiO₂ × MAP × 100) / PaO₂</div><div class="fn">FiO₂ decimal (0.21–1.0) | MAP in cmH₂O | PaO₂ in mmHg</div></div>
+<div class="fm"><div class="fl">Oxygen Saturation Index (OSI)</div><div class="fe">OSI = (FiO₂ × MAP × 100) / SpO₂</div><div class="fn">SpO₂ as % (pre-ductal) | Only valid when SpO₂ &lt;98%</div></div>
+<div class="card">
+  <div class="ct">📐 Sample Size — Fisher's Z Transform</div>
+  <div class="fm"><div class="fe">N = [(Zα + Zβ) / C]² + 3</div><div class="fn">C = 0.5 × ln[(1+r)/(1−r)]  ← Fisher's Z of r</div></div>
+  <div class="tw"><table><tr><th>Parameter</th><th>Value</th></tr><tr><td>α (two-tailed)</td><td>0.05 → Zα = 1.96</td></tr><tr><td>Power (1−β)</td><td>95% → Zβ = 1.64</td></tr><tr><td>Expected r</td><td>0.5 (conservative)</td></tr><tr><td>C (Fisher's Z)</td><td>0.5 × ln(3) = 0.5493</td></tr><tr><td>N</td><td>[(3.60/0.5493)²]+3 = <strong>46</strong></td></tr></table></div>
+  <div class="box ba" style="margin-top:8px"><strong>Why r=0.5?</strong> Actual studies show r=0.73–0.91, but r=0.5 ensures adequate power in worst case and allows subgroup analysis across 3 GA groups without underpowering.</div>
+</div>
+<div class="card">
+  <div class="ct">📈 Regression Equations (Literature)</div>
+  <div class="tw"><table><tr><th>Study</th><th>Equation</th><th>r</th></tr><tr><td>Subramanyam 2025 (India)</td><td>OI = 1.5×OSI − 0.097</td><td>0.82</td></tr><tr><td>Bui-Binh-Bao 2024 (Vietnam)</td><td>OI = 0.833 + 1.405×OSI</td><td>0.791</td></tr><tr><td>Doreswamy 2016 (India)</td><td>OSI = 1.6 + 0.4×OI</td><td>0.91</td></tr></table></div>
+</div>
+</section>
+
+<!-- SLIDES -->
+<section id="sl">
+<div class="sh"><span class="sn">3</span><h2>Slide-by-Slide Notes</h2></div>
+<span class="ebtn" onclick="exSlides()">▼ Expand All Slides</span>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">01</span><span class="stit">Title Slide</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <h4>What to Say</h4>
+  <p>Introduce yourself, guide, and study. State the clinical gap: OI requires invasive ABG; OSI is non-invasive using SpO₂. This prospective observational study at KIMS Karad NICU evaluates if OSI can substitute OI for severity monitoring in ventilated neonates.</p>
+  <h4>Population</h4>
+  <p>Late preterm (34–36+6 wk), Preterm (28–33+6 wk), Term (≥37 wk). Excludes extreme preterm (&lt;28 wk).</p>
+  <div class="box bb">Set the tone: clinically important, directly relevant to Indian NICU reality — not just a math correlation exercise.</div>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">02</span><span class="stit">Introduction</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <h4>Key Points</h4>
+  <ul>
+    <li>HRF: inadequate oxygenation → metabolic + respiratory acidosis</li>
+    <li>Severity: P/F ≤300=ALI; ≤200=ARDS</li>
+    <li>OI uses MAP — more accurate than P/F but invasive</li>
+    <li>OSI = non-invasive alternative using SpO₂</li>
+  </ul>
+  <h4>Physiological Basis</h4>
+  <p>SpO₂ linearly correlates with PaO₂ in the middle plateau of the O₂-Hb dissociation curve (SpO₂ 70–98%). Most ventilated neonates operate in this range — OSI tracks OI reliably here.</p>
+  <h4>Literature Gap</h4>
+  <p>OSI validated in pediatric/adult populations. Limited prospective neonatal data, especially from India. Most prior studies retrospective or limited to specific GA.</p>
+  <div class="box ba"><strong>India angle:</strong> ABG machines may not be operational 24/7 in district NICUs, but pulse oximeters are universal — OSI validation has direct public health relevance.</div>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">03</span><span class="stit">Implications of Study Outcome</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <h4>4 Key Implications — Expand Each</h4>
+  <ul>
+    <li><strong>Non-invasive bedside monitoring</strong> — continuous severity assessment without arterial punctures</li>
+    <li><strong>Reduced ABG frequency</strong> — prevents iatrogenic anemia, arterial complications (spasm, thrombosis, embolism, osteomyelitis)</li>
+    <li><strong>Continuous trend monitoring</strong> — OSI is real-time; OI is intermittent. Critical for tracking surfactant response, iNO response rapidly</li>
+    <li><strong>Resource-limited NICU utility</strong> — Level II/III NICUs across India with limited ABG access</li>
+  </ul>
+  <div class="box bg"><strong>National context:</strong> NMR ~19.4/1000 LB (NFHS-5, 2019–21). Respiratory failure is a leading NICU cause of mortality. A validated non-invasive tool has real public health significance.</div>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">04</span><span class="stit">Research Questions &amp; Hypothesis</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <h4>Research Question</h4>
+  <p><em>"Is there a significant correlation between OI and OSI, and can OSI predict severe HRF in ventilated neonates?"</em></p>
+  <h4>H1 (Alternative)</h4>
+  <p>OI and OSI have a significant strong positive correlation; OSI identifies severe HRF with good sensitivity and specificity.</p>
+  <h4>H0 (Null)</h4>
+  <p>No significant correlation; OSI lacks adequate sensitivity/specificity to identify severe HRF.</p>
+  <div class="box bb"><strong>Literature basis:</strong> Expected r=0.73–0.91 across all prior studies. Very likely to reject H0.</div>
+  <h4>Correlation Strength Guide</h4>
+  <p>r &lt;0.3 = weak | r 0.3–0.7 = moderate | r &gt;0.7 = strong | r &gt;0.8, P&lt;0.001 = strong + highly significant</p>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">05</span><span class="stit">Aim &amp; Objectives</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <h4>Aim</h4>
+  <p>Determine correlation between OI and OSI in neonatal HRF; evaluate if OSI can be a reliable non-invasive alternative.</p>
+  <h4>Objectives (4)</h4>
+  <ul>
+    <li><strong>O1:</strong> Measure OI and OSI simultaneously in enrolled neonates</li>
+    <li><strong>O2:</strong> Determine Pearson r between OI and OSI</li>
+    <li><strong>O3:</strong> Develop regression equation to predict OI from OSI</li>
+    <li><strong>O4:</strong> Identify OSI cutoff for severe HRF — ROC, AUC, sensitivity, specificity</li>
+  </ul>
+  <div class="box ba"><strong>Examiner tip:</strong> Each objective maps to a statistical method: O2→Pearson r; O3→linear regression; O4→ROC/AUC. Show you understand the statistical plan behind each objective.</div>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">06</span><span class="stit">Study Design, Place &amp; Duration</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <ul><li><strong>Design:</strong> Prospective observational study</li><li><strong>Place:</strong> Tertiary NICU, Krishna Charitable Hospital, KIMS, Karad</li><li><strong>Duration:</strong> 18 months</li></ul>
+  <h4>Why Prospective?</h4>
+  <p>Ensures accurate simultaneous pairing of SpO₂ and ABG. In retrospective data, SpO₂ and ABG may be minutes apart with changed ventilator settings. Prospective ensures SpO₂ recorded exactly 30 sec before ABG — true simultaneous measurement. Most prior studies (Rawat, Muniraman, Maneenil) were retrospective — this is a key strength.</p>
+  <div class="box bb"><strong>One paired sample per neonate</strong> — avoids repeated-measures bias, ensures statistical independence. Consistent with Subramanyam 2025 (India) and Bui-Binh-Bao 2024 (Vietnam).</div>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">07–10</span><span class="stit">Study Population, Subjects &amp; Sample Size</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <h4>Inclusion Criteria</h4>
+  <ul>
+    <li>Neonates 0–28 days; admitted to NICU</li>
+    <li>3 GA groups: Late Preterm (34–36+6), Preterm (28–33+6), Term (≥37 wk)</li>
+    <li>Requiring ETT intubation + MV for HRF</li>
+    <li>Diagnoses: RDS, MAS, PPHN, pneumonia, other HRF</li>
+    <li>Written informed consent</li>
+  </ul>
+  <h4>Exclusion Criteria</h4>
+  <ul>
+    <li>Ventilated primarily for apnea of prematurity (no significant hypoxemia)</li>
+    <li>Congenital heart disease or lung malformations/airway anomalies</li>
+    <li>Consent not obtained or incomplete data</li>
+    <li>Extreme preterm (&lt;28 wk)</li>
+  </ul>
+  <div class="box br"><strong>Why exclude CHD?</strong> Cyanotic CHD causes hypoxemia through intracardiac shunting — not lung disease. SpO₂ is low independent of pulmonary gas exchange, so OSI/OI formula doesn't reflect lung injury. Pre/post-ductal SpO₂ differences in CHD also confound results.</div>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">11</span><span class="stit">Sample Size Derivation</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <p><strong>Step 1:</strong> α=0.05 → Zα=1.96 | β=0.05 (power 95%) → Zβ=1.64 | r=0.5</p>
+  <p style="margin-top:6px"><strong>Step 2 (Fisher's Z):</strong> C = 0.5 × ln[(1.5)/(0.5)] = 0.5 × 1.0986 = 0.5493</p>
+  <p style="margin-top:6px"><strong>Step 3:</strong> N = [(1.96+1.64)/0.5493]² + 3 = [6.553]² + 3 ≈ <strong>46</strong></p>
+  <p style="margin-top:6px">Target 46–55 for subgroup analysis across 3 GA groups.</p>
+  <div class="box ba"><strong>Why 95% power and not 80%?</strong> 80% power = 20% chance of false negative. Missing OSI utility has direct patient impact — 95% power reduces Type II error appropriately.</div>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">12</span><span class="stit">Sampling Strategy &amp; Methodology</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <h4>Sampling</h4>
+  <p><strong>Consecutive</strong> — all eligible neonates enrolled in sequence until N achieved. Reduces selection bias. Ensures representation across diagnoses.</p>
+  <h4>Protocol</h4>
+  <ul>
+    <li>Pre-ductal SpO₂ continuously monitored</li>
+    <li>ABG analyzed <strong>30 seconds after</strong> a stable SpO₂ is recorded</li>
+    <li>FiO₂ and MAP noted from ventilator simultaneously</li>
+    <li>2 paired sets per neonate on admission</li>
+    <li>No position changes or suctioning during sampling</li>
+  </ul>
+  <h4>Why Pre-ductal SpO₂?</h4>
+  <p>In PPHN with R→L ductal shunting, post-ductal SpO₂ is falsely low — not reflecting lung gas exchange. Pre-ductal (right hand) accurately reflects pulmonary oxygenation status.</p>
+  <div class="fm"><div class="fe">OI = (FiO₂ × MAP) / PaO₂</div><div class="fe">OSI = (FiO₂ × MAP) / SpO₂</div><div class="fn">SpO₂ cutoff ≤98% only</div></div>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">13</span><span class="stit">Data Collection Tools &amp; Methods</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <h4>Instruments</h4>
+  <ul>
+    <li><strong>ABG analyzer</strong> — PaO₂, pH, PaCO₂, HCO₃⁻, BE</li>
+    <li><strong>Mechanical ventilator</strong> — FiO₂, MAP</li>
+    <li><strong>Pulse oximeter</strong> — pre-ductal SpO₂ (stable ≥30 sec)</li>
+  </ul>
+  <h4>Two Simultaneous Samples</h4>
+  <p>On admission: 2 paired sets of SpO₂ + ventilator parameters + ABG. Allows intra-patient reproducibility check.</p>
+  <div class="box bb"><strong>Comparison:</strong> Bui-Binh-Bao: 1 sample/neonate (best independence). Muniraman: median 5 samples. Maneenil: median 8 samples. Multiple samples per neonate violate independence and can bias Pearson r upward. Our 2-sample approach balances reproducibility with statistical validity.</div>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">14</span><span class="stit">Variables</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <h4>Independent Variables</h4>
+  <p>FiO₂, MAP, SpO₂, PaO₂, gestational age, birth weight</p>
+  <h4>Outcome Variables</h4>
+  <ul>
+    <li><strong>Primary:</strong> Correlation OI &amp; OSI (Pearson r, P-value)</li>
+    <li><strong>Secondary:</strong> Regression equation; OSI cutoff for severe HRF (ROC, AUC, Sens, Spec, PPV, NPV)</li>
+  </ul>
+  <div class="box ba"><strong>Cross-Q — Confounders?</strong> pH, temperature, PaCO₂, 2,3-DPG shift the O₂-Hb curve → alter SpO₂/PaO₂ ratio independent of OI/OSI. HbF in preterm → left shift → higher SpO₂ per PaO₂ → OSI may slightly underestimate OI vs. term.</div>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">15</span><span class="stit">Data Analysis Plan</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <div class="tw"><table><tr><th>Test</th><th>Purpose</th><th>Output</th></tr><tr><td>Pearson r</td><td>OI &amp; OSI move together?</td><td>r value, P-value</td></tr><tr><td>Linear regression</td><td>Predict OI from OSI</td><td>OI = a + b×OSI</td></tr><tr><td>ROC analysis</td><td>OSI cutoff for severe HRF</td><td>AUC, Sens, Spec, PPV, NPV</td></tr><tr><td>Bland-Altman</td><td>Agreement between methods</td><td>Mean diff, 95% LOA</td></tr></table></div>
+  <p style="font-size:12px;color:var(--ink3);margin-top:6px">P &lt;0.05 = statistically significant</p>
+  <div class="box bp"><strong>Key distinction — Correlation ≠ Agreement:</strong> High r ≠ clinical interchangeability. A fixed offset (OI always = OSI+3) gives r=1 but poor agreement. Bland-Altman tests actual substitutability. Both are needed for a complete validation study.</div>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">16</span><span class="stit">Ethical Considerations</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <ul>
+    <li>IEC approval before commencement</li>
+    <li>Written informed consent — English + Marathi</li>
+    <li>Confidentiality maintained; data for research only</li>
+    <li>No additional financial burden — part of routine care</li>
+    <li>Standard NICU care continues uncompromised</li>
+    <li>Right to withdraw at any time without affecting care</li>
+  </ul>
+  <div class="box bb"><strong>Observational advantage:</strong> OI and OSI calculated from routinely monitored parameters (ABG, SpO₂, ventilator settings already being used for clinical care) — no additional patient burden.</div>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">17–22</span><span class="stit">PIS &amp; ICF (English + Marathi)</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <ul>
+    <li><strong>PIS:</strong> Purpose, procedure, risks, benefits, confidentiality, right to withdraw</li>
+    <li><strong>ICF:</strong> Signature of guardian, impartial witness, investigator</li>
+    <li>Marathi version (Slides 19, 22) — language accessibility in Maharashtra; ICMR GCP requirement</li>
+  </ul>
+  <div class="box ba"><strong>If asked:</strong> Protocol No. ensures traceability per ICMR GCP. Dual-language ICF = culturally appropriate consent — required for ethical approval in multilingual Indian research.</div>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">23–26</span><span class="stit">Case Proforma</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <div class="tw"><table><tr><th>Section</th><th>Data Captured</th></tr><tr><td>A — ID</td><td>Case No., Hospital ID, DOB, mother's details</td></tr><tr><td>B — Neonatal</td><td>Sex, GA, birth weight, mode of delivery</td></tr><tr><td>C — Antenatal</td><td>GPA, PIH, GDM, PROM, APH, steroids, infections</td></tr><tr><td>D — Diagnosis</td><td>Primary Dx, cause HRF, ETT details</td></tr><tr><td>E — Ventilator</td><td>Mode, FiO₂, MAP, PIP, PEEP, Rate, Ti (×2)</td></tr><tr><td>F — ABG</td><td>pH, PaO₂, PaCO₂, HCO₃⁻, BE (×2)</td></tr><tr><td>G — Indices</td><td>OI &amp; OSI (both samples) + severity grading</td></tr><tr><td>H — Exam</td><td>APGAR, tone, cry, HR, RR, CRT, skin</td></tr><tr><td>I — Interventions</td><td>Surfactant, iNO, sildenafil, inotropes</td></tr><tr><td>J — Outcome</td><td>Vent duration, NICU stay, discharge/LAMA/death, IVH/BPD/NEC/Sepsis</td></tr></table></div>
+  <div class="box bb">Section J captures outcomes — allows secondary analysis of whether OSI correlates with clinical outcomes, not just OI numbers.</div>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">27–29</span><span class="stit">References — Key Papers</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <ul>
+    <li><strong>Rawat 2015:</strong> r=0.952; OSI &gt;7.5 → OI &gt;15; Sens 83%, Spec 100%</li>
+    <li><strong>Muniraman 2019:</strong> r=0.89; strong especially in preterm</li>
+    <li><strong>Doreswamy 2016 (India):</strong> r=0.91; OSI 6.5 → OI &gt;15; Sens 100%, Spec 93.7%</li>
+    <li><strong>Bui-Binh-Bao 2024:</strong> r=0.791; OSI 7.45 → OI &gt;15; 94.3% Bland-Altman agreement</li>
+    <li><strong>Subramanyam 2025 (India):</strong> r=0.82; OI=1.5×OSI−0.097; OSI &gt;5.5 for severe HRF; AUC 0.964</li>
+    <li><strong>Sunil &amp; Nithya 2021 (India):</strong> r=0.727; AUC=0.912; OSI &gt;5.4; Bengaluru</li>
+  </ul>
+</div></div>
+
+<div class="sc"><div class="shd" onclick="tgSlide(this)"><span class="snum">30</span><span class="stit">Thank You Slide</span><span class="sarr">▶</span></div>
+<div class="sbd">
+  <p>Summarize: This prospective observational study at KIMS Karad will validate OSI as a non-invasive surrogate for OI in ventilated neonates — with direct implications for bedside monitoring in Indian NICUs. Acknowledge guide Dr. Anil Bhoi and the NICU team.</p>
+  <div class="box bg">Have ready: r values, sample size formula, OSI cutoffs from 2–3 key studies, and your study's unique contribution — first from Maharashtra.</div>
+</div></div>
+</section>
+
+<!-- LITERATURE -->
+<section id="lt">
+<div class="sh"><span class="sn">4</span><h2>Key Literature Summary</h2></div>
+<div class="card">
+  <div class="ct">📄 Subramanyam &amp; Lakshmi — J Neonatol 2025 · India</div>
+  <div><span class="tag tg">Indian</span><span class="tag tb">Prospective</span><span class="tag ta">n=69</span></div>
+  <ul style="margin-top:8px">
+    <li>Preterm 78.2%, Term 21.8% — day 1 of life, Chennai</li>
+    <li>Mean OI=6.5 (SD 3.5) | Mean OSI=4.1 (SD 1.9)</li>
+    <li>Pearson <strong>r=0.82</strong> (P&lt;0.001)</li>
+    <li>Regression: <strong>OI = 1.5×OSI − 0.097</strong> (R²=0.746)</li>
+    <li>Bland-Altman: Mean diff 2.39 (95% CI −1.57 to +6.36)</li>
+    <li>OSI &gt;5.5 → severe HRF: <strong>AUC 0.964, Sens 87.5%, Spec 95%</strong></li>
+    <li>Strong correlation in preterm, term, shock, PDA, &lt;12h and &gt;12h of life</li>
+    <li>Limitation: Only 2 cases OI &gt;15 — moderate/severe grouped together</li>
+  </ul>
+</div>
+<div class="card">
+  <div class="ct">📄 Bui-Binh-Bao et al. — PLoS One 2024 · Vietnam</div>
+  <div><span class="tag tb">Prospective</span><span class="tag ta">n=123</span><span class="tag tp">Bland-Altman</span></div>
+  <ul style="margin-top:8px">
+    <li>Median GA 35 wk | Median BW 2300 g</li>
+    <li>Median OI 7.3 | Median OSI 5.1</li>
+    <li>Pearson <strong>r=0.791</strong> (P&lt;0.001)</li>
+    <li>Regression: <strong>OI = 0.833 + 1.405×OSI</strong></li>
+    <li>Bland-Altman: <strong>94.3% agreement</strong>; mean diff 3.3 (95% CI −5.1 to +11.8)</li>
+    <li>OSI 7.45 → OI &gt;15: Sens 100%, Spec 87.4% (AUC 0.955)</li>
+    <li>OSI 9.9 → OI &gt;25: Sens 100%, Spec 87.4% (AUC 0.92)</li>
+    <li>Resource-constrained LMIC context — directly comparable to Indian NICUs</li>
+  </ul>
+</div>
+<div class="card">
+  <div class="ct">📄 Doreswamy et al. — Indian Pediatr 2016 · Mysuru</div>
+  <div><span class="tag tg">Indian</span><span class="tag ta">n=54</span></div>
+  <ul style="margin-top:8px">
+    <li>JSS Medical College, Mysuru, Karnataka</li>
+    <li>Pearson <strong>r=0.91</strong> — highest reported in neonates</li>
+    <li>HFOV subgroup: r=0.96 | Conv ventilation: r=0.95</li>
+    <li>OSI cutoffs: 2.9 (OI&lt;5 mild), 3.0 (OI 5–15 moderate), <strong>6.5 (OI &gt;15 severe)</strong></li>
+    <li>Sens 100%, Spec 93.7% for OI &gt;15</li>
+    <li>Minimum SpO₂ 70% one patient — plateau effect at &gt;98% confirmed</li>
+  </ul>
+</div>
+<div class="card">
+  <div class="ct">📄 Sunil B &amp; Nithya E — JCDR 2021 · Bengaluru</div>
+  <div><span class="tag tg">Indian</span><span class="tag ta">n=50</span></div>
+  <ul style="margin-top:8px">
+    <li>KIMS Hospital Bengaluru; Dec 2016–Jul 2018</li>
+    <li>Pearson <strong>r=0.727</strong> (P&lt;0.01)</li>
+    <li>AUC=0.912 | OSI cutoff &gt;5.4 | Sens 97.4%, Spec 75%</li>
+    <li>86% had HMD (hyaline membrane disease)</li>
+    <li>OI: ≤5 in 26%; 5.1–15 in 74%; none &gt;15</li>
+  </ul>
+</div>
+<div class="card">
+  <div class="ct">📊 Cross-Study Comparison</div>
+  <div class="tw"><table><tr><th>Study</th><th>r</th><th>OSI cutoff (OI&gt;15)</th><th>Sens</th><th>Spec</th></tr><tr><td>Rawat 2015</td><td>0.952</td><td>&gt;7.5</td><td>83%</td><td>100%</td></tr><tr><td>Doreswamy 2016</td><td>0.91</td><td>6.5</td><td>100%</td><td>93.7%</td></tr><tr><td>Muniraman 2019</td><td>0.89</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Sunil 2021</td><td>0.727</td><td>&gt;5.4</td><td>97.4%</td><td>75%</td></tr><tr><td>Bui-Binh-Bao 2024</td><td>0.791</td><td>7.45</td><td>100%</td><td>87.4%</td></tr><tr><td>Subramanyam 2025</td><td>0.82</td><td>&gt;5.5</td><td>87.5%</td><td>95%</td></tr></table></div>
+  <div class="box bb" style="margin-top:8px">Range of cutoffs (5.4–7.5) reflects different populations, GA distributions, SpO₂ sites, ventilation modes. Your study derives a Karad/Maharashtra-specific cutoff.</div>
+</div>
+</section>
+
+<!-- STATISTICS -->
+<section id="st">
+<div class="sh"><span class="sn">5</span><h2>Statistics — Simply Explained</h2></div>
+<div class="card">
+  <div class="ct">📊 Pearson Correlation (r)</div>
+  <p>Measures strength + direction of linear relationship between OI and OSI.</p>
+  <ul style="margin-top:6px">
+    <li>r=+1: perfect positive | r=0: none | r=−1: perfect negative</li>
+    <li>P-value confirms statistical significance (P&lt;0.05 = significant)</li>
+    <li>Assumption: both variables approximately normally distributed</li>
+  </ul>
+  <div class="box br" style="margin-top:8px"><strong>Pitfall:</strong> High r ≠ clinical interchangeability. OI could be consistently 3 units above OSI (high r, poor agreement). Need Bland-Altman to confirm substitutability.</div>
+</div>
+<div class="card">
+  <div class="ct">📈 Linear Regression</div>
+  <ul>
+    <li><strong>OI = a + b × OSI</strong> — 'a'=y-intercept; 'b'=slope</li>
+    <li><strong>R²:</strong> Proportion of OI variance explained by OSI (R²=0.746 → OSI explains 74.6% of OI variation)</li>
+    <li>Allows bedside estimation of OI from measured OSI</li>
+  </ul>
+</div>
+<div class="card">
+  <div class="ct">📉 ROC Curve &amp; AUC</div>
+  <ul>
+    <li>Finds optimal OSI cutoff to detect severe HRF (OI &gt;15 or &gt;25)</li>
+    <li>Plots Sensitivity (y) vs. 1−Specificity (x) at every threshold</li>
+    <li>Best cutoff: closest point to top-left corner of ROC curve</li>
+  </ul>
+  <div class="tw"><table><tr><th>AUC</th><th>Interpretation</th></tr><tr><td>0.5</td><td>Random (useless)</td></tr><tr><td>0.7–0.8</td><td>Acceptable</td></tr><tr><td>0.8–0.9</td><td>Excellent</td></tr><tr><td>&gt;0.9</td><td>Outstanding</td></tr></table></div>
+  <p style="margin-top:8px;font-size:13px;color:var(--ink2)">Literature: AUC 0.912–0.964 = outstanding across all neonatal studies.</p>
+</div>
+<div class="card">
+  <div class="ct">📐 Bland-Altman Analysis</div>
+  <ul>
+    <li>Gold standard for <strong>agreement between two methods</strong></li>
+    <li>X-axis = mean of OI &amp; OSI | Y-axis = difference (OI−OSI)</li>
+    <li>Mean difference = systematic bias (ideally near zero)</li>
+    <li>95% limits of agreement = mean diff ± 1.96×SD</li>
+    <li>Subramanyam: mean diff 2.39 (95% CI −1.57 to +6.36)</li>
+    <li>Bui-Binh-Bao: mean diff 3.3 (94.3% agreement)</li>
+  </ul>
+  <div class="box bp"><strong>Why OI always &gt; OSI?</strong> PaO₂ (mmHg) is numerically lower than SpO₂ (%). E.g., PaO₂=60 mmHg → SpO₂≈90% (=90). Since OI = FiO₂×MAP/PaO₂ and OSI = FiO₂×MAP/SpO₂, and PaO₂&lt;SpO₂ numerically, OI will consistently exceed OSI. Expected and physiologically sound.</div>
+</div>
+</section>
+
+<!-- QA -->
+<section id="qa">
+<div class="sh"><span class="sn">6</span><h2>Predicted Q &amp; A</h2></div>
+<div class="tip"><strong>Tap any question</strong> to reveal the answer. Most likely cross-questions from examiners and faculty.</div>
+<span class="ebtn" onclick="exQA()">▼ Expand All Q&amp;As</span>
+
+<div class="cat">Physiology &amp; Concepts</div>
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>Why use OI and not P/F ratio for HRF severity?</div><div class="qa-a">OI incorporates MAP (mean airway pressure), reflecting ventilatory support intensity. P/F ratio ignores MAP — a neonate achieving adequate oxygenation on high MAP looks better on P/F than on OI, which shows true disease severity and ventilatory burden. OI guides clinical decisions: HFOV initiation (OI &gt;15–20), iNO (OI &gt;20–25), ECMO candidacy (OI &gt;40). PALICC guidelines endorse OI for neonatal/pediatric ARDS classification.</div></div>
+
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>Why does OSI work physiologically as a substitute?</div><div class="qa-a">In the middle portion of the oxygen-hemoglobin dissociation curve (SpO₂ ~70–98%), SpO₂ is linearly related to PaO₂. Most ventilated neonates operate in this range. Substituting SpO₂ for PaO₂ in the OI formula — using the same MAP and FiO₂ — produces OSI, which tracks OI reliably here. The relationship breaks down above SpO₂ 98% (plateau effect) — where a large PaO₂ rise causes only a tiny SpO₂ change.</div></div>
+
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>Explain the plateau effect. Why does it matter clinically?</div><div class="qa-a">When SpO₂ approaches 100%, the O₂-Hb dissociation curve flattens. A large PaO₂ increase causes only a tiny SpO₂ rise. OSI therefore doesn't increase proportionally as OI rises in neonates with near-normal saturation. Clinical significance: OSI underestimates severity when SpO₂ ≥98%. OSI is only valid when SpO₂ &lt;98%. In practice, most neonates on MV for HRF have SpO₂ well below 98% — making this limitation mostly theoretical but always worth acknowledging.</div></div>
+
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>How does fetal hemoglobin (HbF) affect the OSI/OI relationship?</div><div class="qa-a">HbF has higher O₂ affinity than adult HbA — causes left-shift of the O₂-Hb curve. For the same PaO₂, HbF achieves higher SpO₂ than HbA. In preterm neonates (predominantly HbF), SpO₂ is relatively higher for a given PaO₂ — OSI may slightly underestimate OI compared to term infants. Despite this, studies (Bui-Binh-Bao, Subramanyam) found strong correlation in both groups (r ≥0.79–0.82). The clinical impact is manageable but worth acknowledging as a confounder, especially for preterm subgroup analysis.</div></div>
+
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>Why exclude extreme preterm (&lt;28 wk)?</div><div class="qa-a">Extreme preterm neonates have distinct physiology: predominantly HbF, extremely compliant chest walls, severe surfactant deficiency, different responses to conventional ventilation (often require HFOV primarily), and very different O₂-Hb curve behavior. Including them would make the population heterogeneous and results harder to interpret for any specific GA range. Their data requires separate analysis. Excluding them gives a more homogeneous 28–37+ wk population — the gestational age range most commonly seen in Indian tertiary NICUs and where results will be most actionable clinically.</div></div>
+
+<div class="cat">Study Design &amp; Methodology</div>
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>Why prospective and not retrospective?</div><div class="qa-a"><ul><li><strong>Simultaneous sampling:</strong> Retrospective — SpO₂ and ABG often collected minutes apart, ventilator settings may have changed. Prospective: SpO₂ recorded exactly 30 sec before ABG — true simultaneous pairing.</li><li><strong>Standardized protocol:</strong> SpO₂ probe site, stability criteria, sample handling all controlled prospectively.</li><li><strong>Data completeness:</strong> Retrospective data frequently missing SpO₂ at ABG time or undocumented MAP. Prospective eliminates this.</li><li>Most prior studies (Rawat, Muniraman, Maneenil) are retrospective — prospective design is a key methodological strength.</li></ul></div></div>
+
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>Why consecutive sampling? Why not random?</div><div class="qa-a">Consecutive sampling enrolls every eligible neonate sequentially until N is reached. Appropriate because: (1) The population is a clinical sample from a single NICU — a random sampling frame would require a larger pool, impractical prospectively. (2) Consecutive sampling reduces selection bias vs. convenience sampling. (3) The small defined sample size makes random sampling unnecessary overhead. Limitation: case mix is specific to KIMS Karad — findings may differ at other NICUs, inherent to any single-center study.</div></div>
+
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>Why only one paired sample per neonate? Some studies use 5–9.</div><div class="qa-a">Multiple samples from the same neonate violate statistical independence of observations. Using 5–9 paired samples/neonate (as Muniraman et al. did) inflates N artificially and introduces within-subject correlation that can bias Pearson r upward. Serial samples confound cross-sectional correlation analysis since the neonate's condition changes over time. Individual Hb concentration is constant per neonate — repeated samples don't add biological information. One sample per neonate ensures each data point is truly independent, giving a valid, unbiased Pearson r.</div></div>
+
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>Why pre-ductal SpO₂ specifically?</div><div class="qa-a">Pre-ductal SpO₂ (right wrist/hand) measures blood oxygenation before the ductus arteriosus. In PPHN with right-to-left ductal shunting, deoxygenated pulmonary blood enters the aorta through the PDA, giving falsely low post-ductal SpO₂ — independent of actual lung gas exchange. Using post-ductal SpO₂ in PPHN would make OSI spuriously high (SpO₂ is the denominator — lower SpO₂ → higher OSI), creating a false impression of more severe disease. Pre-ductal accurately reflects pulmonary oxygenation and is consistent with most prior studies.</div></div>
+
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>Justify the sample size parameters chosen.</div><div class="qa-a"><ul><li><strong>r=0.5 (conservative):</strong> Actual studies show r=0.73–0.91. Using r=0.5 powers for worst-case scenario. Using r=0.8 would give N≈11 — inadequate for subgroup analysis across 3 GA groups.</li><li><strong>α=0.05 (two-tailed):</strong> Standard threshold; two-tailed since no prior directional assumption.</li><li><strong>Power=95%:</strong> Higher than conventional 80%. Missing OSI utility has direct patient impact — reduces Type II error. Cost: marginally larger N (46 vs ~22 at 80% power).</li><li>Targeting 46–55 specifically to allow subgroup analyses across 3 gestational age categories.</li></ul></div></div>
+
+<div class="cat">Statistics</div>
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>Explain correlation vs. agreement. Why does the distinction matter?</div><div class="qa-a"><strong>Correlation (Pearson r):</strong> Do the two variables move in the same direction linearly? Two methods can be highly correlated (r=0.95) but one consistently overestimates the other — they track together but aren't equivalent.<br><br><strong>Agreement (Bland-Altman):</strong> Do the two methods give the same actual numerical value in individual patients — can one substitute for the other at the bedside?<br><br>Example: If OI is always exactly 3 units higher than OSI, r=1 (perfect correlation) but clinical agreement is poor. Since HFOV thresholds (OI=15) and iNO initiation (OI=25) require numerical accuracy, both Pearson r AND Bland-Altman are needed for a complete validation study. The regression equation (OI=1.5×OSI−0.097) bridges the systematic gap.</div></div>
+
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>What does AUC=0.964 mean practically?</div><div class="qa-a">If you randomly picked one neonate with severe HRF (OI &gt;15) and one without, OSI correctly identifies which has severe disease 96.4% of the time. AUC &gt;0.9 = "outstanding" diagnostic accuracy. Practically: OSI cutoff &gt;5.5 (Subramanyam 2025) detected severe HRF with 87.5% sensitivity and 95% specificity — only 12.5% of severe cases were missed, and only 5% of non-severe cases were incorrectly escalated.</div></div>
+
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>Why does the OSI cutoff vary between studies (5.4 to 7.5)?</div><div class="qa-a">Cutoff variation reflects: (1) Different severity distributions — fewer severe cases → more conservative cutoff placement. (2) SpO₂ monitoring site differences (pre vs. post-ductal). (3) GA distribution — HbF vs. HbA proportion shifts SpO₂/PaO₂ relationship. (4) Ventilation modes — MAP differs between conventional and HFOV. (5) Study population ethnicity and Hb types. This is precisely why your study matters — to derive a NICU-specific, population-specific cutoff for Karad that reflects your own patient mix. One study's cutoff cannot be blindly applied to another center.</div></div>
+
+<div class="cat">Clinical &amp; Practical</div>
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>Can OSI completely replace ABG-based OI monitoring?</div><div class="qa-a">No — OSI is a reliable <strong>surrogate</strong>, not a complete replacement. ABG remains essential for: (1) PaCO₂ monitoring — OSI gives no ventilation information. (2) pH and base excess — acid-base management. (3) When SpO₂ is unreliable (&gt;98%, poor perfusion, motion artifact, MetHb/COHb). (4) Before major escalations — iNO, HFOV, ECMO — direct OI should be confirmed. Realistic use: OSI for <strong>continuous monitoring between ABG measurements</strong>; ABG when specific values needed or major clinical decisions required.</div></div>
+
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>What factors cause OSI to overestimate or underestimate OI?</div><div class="qa-a"><strong>OSI appears spuriously high (overestimates severity):</strong><ul><li>Acidosis, fever, high PaCO₂ (Bohr effect) → right-shift of O₂-Hb curve → lower SpO₂ for same PaO₂ → denominator smaller → OSI artificially elevated.</li></ul><strong>OSI appears spuriously low (underestimates severity):</strong><ul><li>SpO₂ &gt;98% — plateau effect; OI rises while SpO₂ stays fixed near 100%.</li><li>MetHb/COHb — pulse oximeter reads falsely high SpO₂ → OSI falsely low for true disease severity.</li><li>Polycythemia — SpO₂ may be maintained at higher levels, OSI appears lower than OI.</li></ul></div></div>
+
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>What are your study's limitations?</div><div class="qa-a"><ul><li><strong>Single-center:</strong> KIMS Karad case mix — may not generalize nationally.</li><li><strong>Sample size:</strong> 46–55 limits power for multiple subgroup analyses.</li><li><strong>Plateau effect:</strong> OSI unreliable at SpO₂ ≥98% — limits applicability to mild/recovering cases.</li><li><strong>Extreme preterm excluded:</strong> High HRF burden population (&lt;28 wk) unstudied.</li><li><strong>Confounders not adjusted:</strong> Transfusion, HbF levels, hypothermia, iNO, anemia not controlled for.</li><li><strong>No HFOV-specific analysis:</strong> MAP differs on HFOV — separate validation needed.</li><li><strong>Observational:</strong> Proves correlation, not causation. OSI-guided management improving outcomes requires future RCT evidence.</li></ul></div></div>
+
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>Isn't a sample of 46–55 too small?</div><div class="qa-a">For a correlation study, required N is determined by statistical power, not absolute numbers. N=46 achieves 95% power at α=0.05 for detecting r=0.5 — the primary objective. Subramanyam et al. (2025) validated with N=69; Sunil &amp; Nithya (2021) with N=50 — both published in indexed journals. The sample is increased to 46–55 specifically to allow subgroup analyses across 3 GA categories. Larger N would be needed for multivariable regression including confounders — appropriate for future studies building on this foundation.</div></div>
+
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>How is MAP measured across different ventilation modes?</div><div class="qa-a">MAP = mean airway pressure throughout the respiratory cycle. In <strong>conventional ventilation (SIMV/AC):</strong> MAP = [PIP×Ti + PEEP×Te] / (Ti+Te); displayed on ventilator. In <strong>HFOV:</strong> MAP is directly set and displayed as the primary pressure parameter — typically higher than conventional for equivalent oxygenation. In <strong>CPAP:</strong> MAP ≈ set CPAP pressure. In this study, MAP is read directly from the ventilator display at exact time of sampling — standardized for both paired samples. On HFOV, higher MAP affects both OI and OSI equally, so the ratio and correlation remain valid.</div></div>
+
+<div class="qa"><div class="qq" onclick="tgQA(this)"><span class="qb">Q</span>What is the specific relevance to Indian NICUs?</div><div class="qa-a"><ul><li>India has ~8.7 million preterm births annually (largest globally); respiratory failure = leading NICU cause of mortality.</li><li>Many Level II/III NICUs have pulse oximeters but limited 24/7 ABG analyzer access, consumable shortages, and cost constraints for repeat testing.</li><li>OSI needs only MAP (ventilator display) + SpO₂ (oximeter) — both universally available.</li><li>Validated OSI cutoffs: enable continuous severity monitoring, rational timing of ABG (only when OSI suggests a severity change), potential cost reduction in high-volume NICUs.</li><li>Three Indian studies already published (Doreswamy 2016, Sunil &amp; Nithya 2021, Subramanyam 2025). Your study adds KIMS Karad / Maharashtra data — first from this region, adding geographic diversity to Indian evidence base.</li></ul></div></div>
+</section>
+
+<!-- CHEATSHEET -->
+<section id="ch">
+<div class="sh"><span class="sn">7</span><h2>Quick Cheatsheet</h2></div>
+<div class="tip"><strong>Screenshot this section</strong> for last-minute revision before your presentation.</div>
+
+<div class="card">
+  <div class="ct">🔢 Numbers to Remember</div>
+  <div class="ci"><div class="ci-l">HRF Incidence</div><div class="ci-v">7–8% live births | 30% preterm</div></div>
+  <div class="ci"><div class="ci-l">Sample Size (Your Study)</div><div class="ci-v">46–55 neonates</div><div class="ci-n">r=0.5, α=0.05, power=95%, Fisher's Z</div></div>
+  <div class="ci"><div class="ci-l">r — Subramanyam 2025 (India, n=69)</div><div class="ci-v">0.82 (P&lt;0.001)</div></div>
+  <div class="ci"><div class="ci-l">r — Doreswamy 2016 (India, n=54)</div><div class="ci-v">0.91 — highest reported</div></div>
+  <div class="ci"><div class="ci-l">r — Bui-Binh-Bao 2024 (Vietnam, n=123)</div><div class="ci-v">0.791</div></div>
+  <div class="ci"><div class="ci-l">r — Sunil &amp; Nithya 2021 (India, n=50)</div><div class="ci-v">0.727</div></div>
+  <div class="ci"><div class="ci-l">OSI cutoff — Subramanyam 2025</div><div class="ci-v">&gt;5.5</div><div class="ci-n">AUC 0.964 | Sens 87.5% | Spec 95%</div></div>
+  <div class="ci"><div class="ci-l">OSI cutoff — Bui-Binh-Bao (OI&gt;15)</div><div class="ci-v">7.45</div><div class="ci-n">Sens 100% | Spec 87.4% | AUC 0.955</div></div>
+  <div class="ci"><div class="ci-l">OSI cutoff — Doreswamy 2016</div><div class="ci-v">6.5 (OI &gt;15)</div><div class="ci-n">Sens 100% | Spec 93.7%</div></div>
+  <div class="ci"><div class="ci-l">SpO₂ upper limit for valid OSI</div><div class="ci-v">&lt;98%</div><div class="ci-n">Plateau effect above this</div></div>
+  <div class="ci"><div class="ci-l">Bland-Altman mean diff (OI−OSI)</div><div class="ci-v">2.39–3.3</div><div class="ci-n">OI consistently higher — expected physiologically</div></div>
 </div>
 
-<nav class="toc">
-  <div class="toc-inner">
-    <a href="#overview" onclick="setActive(this)">Overview</a>
-    <a href="#background" onclick="setActive(this)">Background</a>
-    <a href="#formulae" onclick="setActive(this)">Formulae</a>
-    <a href="#slides" onclick="setActive(this)">Slide Notes</a>
-    <a href="#literature" onclick="setActive(this)">Literature</a>
-    <a href="#stats" onclick="setActive(this)">Statistics</a>
-    <a href="#qa" onclick="setActive(this)">Q & A</a>
-    <a href="#cheatsheet" onclick="setActive(this)">Cheatsheet</a>
-  </div>
-</nav>
-
-<main id="mainContent">
-
-<!-- ═══════════════════════ OVERVIEW ═══════════════════════ -->
-<section id="overview">
-  <h2 class="section-title"><span class="section-num">★</span> Study at a Glance</h2>
-
-  <div class="cheat-grid">
-    <div class="cheat-item">
-      <div class="ci-label">Study Title</div>
-      <div class="ci-val" style="font-size:0.78rem;line-height:1.4">To Evaluate Correlation Between OI and OSI for Identifying HRF in Ventilated Neonates</div>
-    </div>
-    <div class="cheat-item">
-      <div class="ci-label">Study Design</div>
-      <div class="ci-val">Prospective Observational</div>
-      <div class="ci-note">Tertiary NICU, KIMS Karad</div>
-    </div>
-    <div class="cheat-item">
-      <div class="ci-label">Sample Size</div>
-      <div class="ci-val">46–55 neonates</div>
-      <div class="ci-note">&gt;28 wk gestation</div>
-    </div>
-    <div class="cheat-item">
-      <div class="ci-label">Duration</div>
-      <div class="ci-val">18 months</div>
-      <div class="ci-note">KIMS Karad NICU</div>
-    </div>
-    <div class="cheat-item">
-      <div class="ci-label">Primary Objective</div>
-      <div class="ci-val">Correlation OI ↔ OSI</div>
-      <div class="ci-note">Pearson r + regression equation</div>
-    </div>
-    <div class="cheat-item">
-      <div class="ci-label">Secondary Objective</div>
-      <div class="ci-val">OSI cutoff for severe HRF</div>
-      <div class="ci-note">ROC curve analysis</div>
-    </div>
-  </div>
-
-  <div class="box box-blue">
-    <strong>Core Clinical Question:</strong> Can OSI (non-invasive, using SpO₂) replace OI (invasive, needing arterial blood gas) to monitor severity of hypoxemic respiratory failure in ventilated neonates?
-  </div>
-
-  <div class="box box-green">
-    <strong>Why it matters:</strong> In resource-limited Indian NICUs, serial ABG sampling is painful, costly, and risks arterial complications (thrombosis, hematoma, osteomyelitis). Pulse oximetry is universally available. OSI can provide continuous, non-invasive monitoring.
-  </div>
-</section>
-
-<!-- ═══════════════════════ BACKGROUND ═══════════════════════ -->
-<section id="background">
-  <h2 class="section-title"><span class="section-num">1</span> Background & Concepts</h2>
-
-  <div class="card">
-    <div class="card-title">📋 Hypoxemic Respiratory Failure (HRF)</div>
-    <p>A condition of inadequate oxygenation, often linked with poor ventilation → progressive respiratory and metabolic acidosis. Seen in <strong>RDS, MAS, PPHN, CDH, pneumonia</strong>.</p>
-    <p style="margin-top:0.4rem">Incidence: 7–8% of live births, 30% among preterm, 20% post-term, 4% term neonates.</p>
-  </div>
-
-  <div class="card">
-    <div class="card-title">📊 Severity Classification (OI-based)</div>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Severity</th><th>OI Value</th><th>P/F Ratio</th></tr>
-        <tr><td><strong>Mild</strong></td><td>OI &lt; 15</td><td>P/F &gt; 200</td></tr>
-        <tr><td><strong>Moderate</strong></td><td>OI 15–25</td><td>P/F 100–200</td></tr>
-        <tr><td><strong>Severe</strong></td><td>OI 25–40</td><td>P/F &lt; 100</td></tr>
-        <tr><td><strong>Very Severe</strong></td><td>OI &gt; 40</td><td>—</td></tr>
-      </table>
-    </div>
-    <p style="margin-top:0.5rem; font-size:0.8rem; color:var(--ink-muted)">ALI threshold: P/F ≤300; ARDS threshold: P/F ≤200 (Berlin Definition, JAMA 2012)</p>
-  </div>
-
-  <div class="card">
-    <div class="card-title">⚗️ Why OI is Gold Standard</div>
-    <ul>
-      <li>Incorporates <strong>MAP</strong> (mean airway pressure) — better indicator of ventilator support intensity than P/F ratio alone</li>
-      <li>Guides decisions: initiating HFOV, iNO therapy, surfactant response, ECMO criteria</li>
-      <li>Predictor of mortality in neonatal HRF</li>
-      <li><strong>Limitation:</strong> Requires invasive arterial blood sampling — complications include hematoma, arterial spasm, thrombosis, embolism, limb ischemia, osteomyelitis, iatrogenic anemia</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <div class="card-title">💡 Why OSI is a Strong Candidate</div>
-    <ul>
-      <li>SpO₂ is linearly related to PaO₂ in the <strong>middle portion of the O₂ dissociation curve</strong> (70–98% saturation) — the range where most ventilated neonates operate</li>
-      <li>Non-invasive, continuous monitoring possible</li>
-      <li>Pulse oximeters universally available even in resource-limited settings</li>
-      <li>OSI has been validated in pediatric/adult ARDS; neonatal data now growing</li>
-      <li><strong>Limitation:</strong> Plateau effect — if SpO₂ approaches 100%, OSI levels off while OI may keep rising; also affected by pH, temperature, PaCO₂ shifts in the O₂-Hb dissociation curve</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ═══════════════════════ FORMULAE ═══════════════════════ -->
-<section id="formulae">
-  <h2 class="section-title"><span class="section-num">2</span> Formulae & Derivations</h2>
-
-  <div class="formula-box">
-    <div class="label">Oxygenation Index (OI)</div>
-    <div class="eq">OI = (FiO₂ × MAP × 100) / PaO₂</div>
-    <div class="comment">— FiO₂ as decimal (0.21–1.0), MAP in cmH₂O, PaO₂ in mmHg</div>
-  </div>
-
-  <div class="formula-box">
-    <div class="label">Oxygen Saturation Index (OSI)</div>
-    <div class="eq">OSI = (FiO₂ × MAP × 100) / SpO₂</div>
-    <div class="comment">— SpO₂ as % (pre-ductal), MAP in cmH₂O, FiO₂ as decimal</div>
-    <div class="comment" style="color:#fca5a5">Note: SpO₂ must be &lt;98% for reliable OSI (plateau effect above this)</div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">📐 Sample Size Calculation — Fisher's Z Method</div>
-    <div class="formula-box" style="font-size:0.82rem">
-      <div class="label">Formula (Cohen/Fisher's Z Transform)</div>
-      <div class="eq">N = [(Zα + Zβ) / C]² + 3</div>
-      <div class="comment">where C = 0.5 × ln[(1+r)/(1−r)]</div>
-    </div>
-    <div class="table-wrap" style="margin-top:0.5rem">
-      <table>
-        <tr><th>Parameter</th><th>Value</th><th>Reasoning</th></tr>
-        <tr><td>α</td><td>0.05 (two-tailed)</td><td>Zα = 1.96</td></tr>
-        <tr><td>Power (1−β)</td><td>95%</td><td>Zβ = 1.64</td></tr>
-        <tr><td>Expected r</td><td>0.5</td><td>Conservative estimate</td></tr>
-        <tr><td>C (Fisher's Z)</td><td>0.5 × ln(3) = 0.5493</td><td>r=0.5 transforms to C=0.5493</td></tr>
-        <tr><td>N</td><td>[(1.96+1.64)/0.5493]² + 3 = <strong>46</strong></td><td>Target 46–55 for subgroup analysis</td></tr>
-      </table>
-    </div>
-    <div class="box box-orange" style="margin-top:0.6rem">
-      <strong>Expected cross-question:</strong> Why was r = 0.5 chosen when existing studies show r &gt; 0.8? Answer: r = 0.5 is a conservative estimate to ensure adequate power; using a higher expected r would reduce sample size and risk underpowering subgroup analyses.
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">📈 Regression Equations (from Literature)</div>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Study</th><th>Equation</th><th>r</th></tr>
-        <tr><td>Subramanyam &amp; Lakshmi 2025 (Chennai)</td><td>OI = 1.5 × OSI − 0.097</td><td>0.82</td></tr>
-        <tr><td>Bui-Binh-Bao et al. 2024 (Vietnam)</td><td>OI = 0.833 + 1.405 × OSI</td><td>0.791</td></tr>
-        <tr><td>Doreswamy et al. 2016 (India)</td><td>OSI = 1.6 + 0.4 × OI</td><td>0.91</td></tr>
-      </table>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════ SLIDE NOTES ═══════════════════════ -->
-<section id="slides">
-  <h2 class="section-title"><span class="section-num">3</span> Slide-by-Slide Notes</h2>
-  <span class="expand-btn" onclick="expandAll()">Expand All Slides</span>
-
-  <!-- SLIDE 1 -->
-  <div class="slide-card" data-slide="1">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">01</span>
-      <span class="slide-title-text">Title Slide</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <h4>What to Say</h4>
-      <p>Introduce yourself, your guide, and the study. Mention this is a <strong>prospective observational study</strong> being conducted at the <strong>Tertiary NICU, Krishna Charitable Hospital, KIMS, Karad</strong>. Briefly state the clinical gap you're addressing — invasive vs. non-invasive oxygenation monitoring in ventilated neonates.</p>
-      <h4>Key Points to Establish</h4>
-      <ul>
-        <li>OI is the current gold standard for HRF severity — but requires ABG (invasive)</li>
-        <li>OSI is a non-invasive alternative using SpO₂ instead of PaO₂</li>
-        <li>This study will evaluate if OSI can substitute for OI in our NICU setting</li>
-      </ul>
-      <div class="box box-blue">Study population: Late preterm (34–36+6 wk), Preterm (28–33+6 wk), Term (≥37 wk). Excludes extreme preterm (&lt;28 wk).</div>
-    </div>
-  </div>
-
-  <!-- SLIDE 2 -->
-  <div class="slide-card" data-slide="2">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">02</span>
-      <span class="slide-title-text">Introduction</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <h4>Core Content</h4>
-      <ul>
-        <li>HRF: inadequate oxygenation → respiratory + metabolic acidosis</li>
-        <li>Severity: P/F ratio ≤300 = ALI; ≤200 = ARDS</li>
-        <li>OI — uses MAP, more accurate indicator than P/F ratio; requires arterial sampling</li>
-        <li>OSI — non-invasive alternative using SpO₂ from pulse oximetry</li>
-      </ul>
-      <h4>Why OSI Works Physiologically</h4>
-      <p>SpO₂ is linearly correlated with PaO₂ in the <strong>middle plateau of the O₂-Hb dissociation curve</strong> (SpO₂ 70–98%). Most ventilated neonates operate in this range, making OSI a reliable proxy.</p>
-      <h4>Gap in Literature</h4>
-      <p>OSI validated in pediatric/adult populations; limited prospective neonatal data, especially in Indian settings. Most prior studies are retrospective or limited to specific gestational ages.</p>
-      <div class="box box-gold">
-        <strong>Talking point:</strong> OSI has distinct advantages in resource-constrained settings like India — ABG machines may not always be available 24/7, but pulse oximeters are. (Reference: Bui-Binh-Bao et al. 2024, Vietnam; Subramanyam et al. 2025, India)
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 3 -->
-  <div class="slide-card" data-slide="3">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">03</span>
-      <span class="slide-title-text">Implications of Study Outcome</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <h4>4 Key Implications (expand on each)</h4>
-      <ul>
-        <li><strong>Non-invasive bedside monitoring</strong> — can continuously track disease severity without painful arterial punctures</li>
-        <li><strong>Reduced frequency of ABG sampling</strong> — prevents iatrogenic anemia, arterial complications (spasm, thrombosis, embolism), pain in sick neonates</li>
-        <li><strong>Continuous monitoring &amp; trend assessment</strong> — OSI is real-time; OI is intermittent. Especially useful for rapid changes in clinical status (e.g., surfactant response, iNO response)</li>
-        <li><strong>Useful in NICU settings with limited invasive access</strong> — particularly relevant at level II/III NICUs across India</li>
-      </ul>
-      <div class="box box-green">
-        <strong>National relevance:</strong> India has significant neonatal morbidity — Neonatal mortality rate ~19.4/1000 LB (NFHS-5, 2019-21). Respiratory failure is a leading cause. A validated non-invasive tool has public health implications.
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 4 -->
-  <div class="slide-card" data-slide="4">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">04</span>
-      <span class="slide-title-text">Research Questions & Hypothesis</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <h4>Research Question</h4>
-      <p><em>"Is there a significant correlation between OI and OSI, and can OSI predict severe HRF in ventilated neonates?"</em></p>
-      <h4>H1 (Alternative)</h4>
-      <p>OI and OSI have a <strong>significant strong positive correlation</strong> in ventilated neonates, and OSI can identify severe HRF with good sensitivity and specificity.</p>
-      <h4>H0 (Null)</h4>
-      <p>No significant correlation between OI and OSI; OSI does not have adequate sensitivity/specificity to identify severe HRF.</p>
-      <div class="box box-blue">
-        <strong>Based on literature:</strong> Expected r ≥ 0.79–0.91 (Subramanyam: 0.82; Bui-Binh-Bao: 0.79; Doreswamy: 0.91; Sunil & Nithya: 0.73). You are very likely to reject H0.
-      </div>
-      <h4>What Makes a "Strong" Correlation?</h4>
-      <ul>
-        <li>r &lt; 0.3 = weak; r 0.3–0.7 = moderate; r &gt; 0.7 = strong (Pearson's r)</li>
-        <li>r &gt; 0.8 with P &lt; 0.001 = strong and highly significant</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- SLIDE 5 -->
-  <div class="slide-card" data-slide="5">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">05</span>
-      <span class="slide-title-text">Aim & Objectives</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <h4>Aim</h4>
-      <p>Determine correlation between OI and OSI in neonates with HRF, and evaluate if OSI can be a reliable non-invasive alternative for clinical management.</p>
-      <h4>Objectives — 4 Specific</h4>
-      <ul>
-        <li><strong>O1:</strong> Measure OI and OSI simultaneously in enrolled neonates</li>
-        <li><strong>O2:</strong> Determine Pearson correlation coefficient between OI and OSI</li>
-        <li><strong>O3:</strong> Develop regression equation to predict OI from OSI</li>
-        <li><strong>O4:</strong> Identify OSI cutoff for severe HRF (ROC curve, AUC, sensitivity, specificity)</li>
-      </ul>
-      <div class="box box-orange">
-        <strong>Examiner tip:</strong> Distinguish between aim (broad goal) and objectives (specific, measurable, actionable steps). Each objective maps to a statistical analysis — correlation, regression, ROC.
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 6 -->
-  <div class="slide-card" data-slide="6">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">06</span>
-      <span class="slide-title-text">Study Design, Place & Duration</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <ul>
-        <li><strong>Design:</strong> Prospective observational study</li>
-        <li><strong>Place:</strong> Tertiary care NICU, Krishna Charitable Hospital, KIMS, Karad</li>
-        <li><strong>Duration:</strong> 18 months</li>
-      </ul>
-      <h4>Why Prospective?</h4>
-      <p>Ensures accurate pairing of simultaneous SpO₂ and ABG samples — crucial because if samples are taken at different times, ventilator settings or patient status may differ. Most prior studies were <strong>retrospective</strong> (Devleta et al., Rawat et al., Muniraman et al.) — this is a methodological strength.</p>
-      <div class="box box-blue">
-        <strong>One paired sample per neonate</strong> (not multiple serial samples) — avoids repeated-measures bias, ensures independence of data points, accounts for individual hemoglobin concentration variability. This design was also used by Sunil &amp; Nithya (India, 2021) and Bui-Binh-Bao et al. (Vietnam, 2024).
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 7-10 -->
-  <div class="slide-card" data-slide="7">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">07–10</span>
-      <span class="slide-title-text">Study Population, Subjects & Sample Size</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <h4>Study Population</h4>
-      <p>Late preterm, preterm &amp; term neonates (&gt;28 wk) requiring <strong>invasive ventilation</strong>. Extreme preterm (&lt;28 wk) excluded.</p>
-      <h4>Inclusion Criteria</h4>
-      <ul>
-        <li>Neonates (0–28 days), admitted to NICU</li>
-        <li>3 gestational age groups: Late Preterm (34–36+6), Preterm (28–33+6), Term (≥37 wk)</li>
-        <li>Requiring ETT intubation + mechanical ventilation for HRF</li>
-        <li>Diagnoses: RDS, MAS, PPHN, pneumonia, or other causes of HRF</li>
-        <li>Written informed consent from parents/legal guardians</li>
-      </ul>
-      <h4>Exclusion Criteria</h4>
-      <ul>
-        <li>Ventilated primarily for apnea of prematurity <em>without</em> significant hypoxemia</li>
-        <li>Congenital heart disease or lung malformations/airway anomalies</li>
-        <li>Consent not obtained or incomplete clinical data</li>
-        <li>Extreme preterm (&lt;28 wk gestation)</li>
-      </ul>
-      <div class="box box-red">
-        <strong>Why exclude CHD?</strong> Cyanotic CHD causes hypoxemia through intracardiac shunting — not lung disease. OSI/OI relationship would not hold. Additionally, pre-ductal vs post-ductal SpO₂ differences in CHD would confound results.
-      </div>
-      <h4>Sample Size: N = 46 (target 46–55)</h4>
-      <p>Calculated by Fisher's Z transform (r = 0.5, α = 0.05, power = 95%). Targeting 46–55 to allow subgroup analysis across 3 gestational age groups.</p>
-    </div>
-  </div>
-
-  <!-- SLIDE 11 -->
-  <div class="slide-card" data-slide="11">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">11</span>
-      <span class="slide-title-text">Sample Size Derivation</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <h4>Step-by-Step</h4>
-      <p><strong>Step 1:</strong> α = 0.05 → Zα = 1.96 | β = 0.05 (power 95%) → Zβ = 1.64 | r = 0.5</p>
-      <p><strong>Step 2:</strong> C = 0.5 × ln[(1+0.5)/(1−0.5)] = 0.5 × ln(3) = 0.5 × 1.0986 = 0.5493</p>
-      <p><strong>Step 3:</strong> N = [(1.96 + 1.64)/0.5493]² + 3 = [6.553]² + 3 = 42.94 + 3 ≈ <strong>46</strong></p>
-      <div class="box box-orange">
-        <strong>Common examiner question:</strong> Why 95% power and not 80%? Answer: 80% power means 20% chance of false negative. For a clinical validation study where underestimating OSI usefulness has real patient impact, 95% power is more appropriate. Increases sample size but reduces Type II error.
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 12 -->
-  <div class="slide-card" data-slide="12">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">12</span>
-      <span class="slide-title-text">Sampling Strategy & Methodology</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <h4>Sampling Method</h4>
-      <p><strong>Consecutive sampling</strong> — all eligible neonates enrolled in sequence until target N achieved. Reduces selection bias. Ensures representation across diagnoses.</p>
-      <h4>Data Collection Protocol</h4>
-      <ul>
-        <li>Pre-ductal SpO₂ <strong>continuously monitored</strong></li>
-        <li>ABG analyzed <strong>30 seconds after</strong> recording a stable SpO₂</li>
-        <li>FiO₂ and MAP simultaneously noted from ventilator</li>
-        <li>2 sets of paired samples per neonate (on admission)</li>
-        <li>No position changes or suctioning during sampling (minimizes measurement error)</li>
-      </ul>
-      <h4>Why Pre-ductal SpO₂?</h4>
-      <p>Pre-ductal SpO₂ (right hand) reflects cerebral/coronary oxygenation. In conditions like PPHN with right-to-left ductal shunting, post-ductal SpO₂ would be falsely low, not representative of pulmonary gas exchange. Consistent with Subramanyam et al. (Chennai, 2025) protocol.</p>
-      <div class="formula-box" style="margin-top:0.7rem">
-        <div class="eq">OI = (FiO₂ × MAP) / PaO₂</div>
-        <div class="eq">OSI = (FiO₂ × MAP) / SpO₂</div>
-        <div class="comment">SpO₂ cutoff: ≤98% (above this, plateau effect renders OSI unreliable)</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 13 -->
-  <div class="slide-card" data-slide="13">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">13</span>
-      <span class="slide-title-text">Data Collection Tools & Methods</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <h4>Instruments</h4>
-      <ul>
-        <li><strong>ABG analyzer</strong> — PaO₂, pH, PaCO₂, HCO₃⁻, BE</li>
-        <li><strong>Mechanical ventilator</strong> — FiO₂, MAP (mean airway pressure)</li>
-        <li><strong>Pulse oximeter</strong> — pre-ductal SpO₂</li>
-      </ul>
-      <h4>Two Simultaneous Samples</h4>
-      <p>On admission: <strong>2 paired sets</strong> of SpO₂ + ventilator parameters + ABG. OI and OSI calculated from each pair. Allows assessment of reproducibility and intra-patient consistency.</p>
-      <div class="box box-blue">
-        Comparison: Bui-Binh-Bao et al. used 1 sample/neonate (30–60 min after ventilation start); Muniraman et al. used median 5 samples/neonate; Maneenil et al. used median 8 samples. Multiple samples per neonate violate independence assumptions — our 2-sample approach balances reliability with statistical integrity.
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 14 -->
-  <div class="slide-card" data-slide="14">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">14</span>
-      <span class="slide-title-text">Variables</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <h4>Independent Variables</h4>
-      <p>FiO₂, MAP, SpO₂, PaO₂, gestational age, birth weight</p>
-      <h4>Outcome Variables</h4>
-      <ul>
-        <li><strong>Primary:</strong> Correlation between OI &amp; OSI (Pearson r)</li>
-        <li><strong>Secondary:</strong> Predictive equation (regression); OSI cutoff for severe HRF (ROC)</li>
-      </ul>
-      <div class="box box-orange">
-        <strong>Cross-question:</strong> What about confounders? Factors that shift the O₂-Hb dissociation curve — pH, temperature, PaCO₂, 2,3-DPG — can change SpO₂/PaO₂ relationship independent of FiO₂/MAP, thus affecting OSI/OI correlation. Fetal Hb (HbF) also has higher O₂ affinity — preterm neonates have more HbF, may show slightly different SpO₂/PaO₂ relationship than term infants.
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 15 -->
-  <div class="slide-card" data-slide="15">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">15</span>
-      <span class="slide-title-text">Data Analysis Plan</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <h4>Descriptive Statistics</h4>
-      <p>Mean ± SD, median (IQR), proportions/percentages</p>
-      <h4>Inferential Statistics</h4>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Test</th><th>Purpose</th><th>What it gives you</th></tr>
-          <tr><td>Pearson correlation (r)</td><td>Check if OI and OSI move together</td><td>r value, P-value</td></tr>
-          <tr><td>Linear regression</td><td>Predict OI from OSI</td><td>Equation: OI = a + b × OSI</td></tr>
-          <tr><td>ROC analysis</td><td>Find OSI cutoff for severe HRF</td><td>AUC, sensitivity, specificity, PPV, NPV</td></tr>
-          <tr><td>Bland-Altman</td><td>Assess agreement, not just correlation</td><td>Mean diff, 95% limits of agreement</td></tr>
-        </table>
-      </div>
-      <p style="margin-top:0.5rem">P &lt; 0.05 = statistically significant.</p>
-      <div class="box box-purple">
-        <strong>Key distinction:</strong> Correlation ≠ Agreement. Two measures can be strongly correlated (r = 0.9) but systematically differ by a fixed offset, making one a poor clinical substitute. Bland-Altman analysis tests <em>agreement</em> specifically. This is why the Vietnam study (2024) included both Pearson r AND Bland-Altman — it's the more complete validation approach.
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 16 -->
-  <div class="slide-card" data-slide="16">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">16</span>
-      <span class="slide-title-text">Ethical Considerations</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <ul>
-        <li>IEC approval before study commencement</li>
-        <li>Written informed consent from parents/legal guardians (PIS in English + Marathi)</li>
-        <li>Confidentiality maintained; data for research only</li>
-        <li>No additional financial burden — investigations part of routine care where possible</li>
-        <li>Standard NICU care continues without compromise</li>
-        <li>Right to withdraw at any time without affecting care</li>
-      </ul>
-      <div class="box box-blue">
-        <strong>Important note:</strong> This is an observational study — no experimental intervention. OI and OSI are calculated from routinely collected parameters (ABG, SpO₂, ventilator settings). This minimizes additional patient burden and ethical concerns.
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDES 17-22 -->
-  <div class="slide-card" data-slide="17">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">17–22</span>
-      <span class="slide-title-text">PIS, ICF (English & Marathi)</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <p>Standard research ethics documentation. Key components:</p>
-      <ul>
-        <li><strong>PIS (Patient Information Sheet):</strong> Purpose, procedure, risks, benefits, confidentiality, right to withdraw</li>
-        <li><strong>ICF (Informed Consent Form):</strong> Signature of participant/guardian, impartial witness, investigator</li>
-        <li>Marathi version (Slide 19, 22) ensures language accessibility — important for ethical compliance in Maharashtra</li>
-        <li>Child assent if applicable (≥7 years, though all neonates here)</li>
-      </ul>
-      <div class="box box-gold">
-        <strong>Talking point if asked:</strong> Protocol No. included in ICF for traceability. ICMR Good Clinical Practice guidelines require this. The dual-language format (English + Marathi) demonstrates culturally appropriate informed consent.
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDES 23-26 -->
-  <div class="slide-card" data-slide="23">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">23–26</span>
-      <span class="slide-title-text">Case Proforma</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <h4>Section-wise Coverage</h4>
-      <div class="table-wrap">
-        <table>
-          <tr><th>Section</th><th>Data Captured</th></tr>
-          <tr><td>A — Identification</td><td>Case No., Hospital ID, DOB, Mother's details</td></tr>
-          <tr><td>B — Neonatal ID</td><td>Sex, GA, birth weight, age at admission, mode of delivery</td></tr>
-          <tr><td>C — Maternal/Antenatal</td><td>GPA, anemia, PIH, GDM, PROM, APH, steroid, infections</td></tr>
-          <tr><td>D — Diagnosis/Indication</td><td>Primary Dx, cause of HRF, age at intubation, ETT size</td></tr>
-          <tr><td>E — Ventilator Parameters</td><td>Mode, FiO₂, MAP, PIP, PEEP, Rate, Ti (x2 samples)</td></tr>
-          <tr><td>F — SpO₂ + ABG</td><td>pH, PaO₂, PaCO₂, HCO₃⁻, BE (x2 samples)</td></tr>
-          <tr><td>G — Calculated Indices</td><td>OI and OSI (both samples) + HRF severity grading</td></tr>
-          <tr><td>H — Clinical Exam</td><td>APGAR, tone, cry, HR, RR, CRT, skin</td></tr>
-          <tr><td>I — Interventions</td><td>Surfactant, iNO, Sildenafil, inotropes, blood transfusion</td></tr>
-          <tr><td>J — Outcome</td><td>Duration ventilation, NICU stay, discharge/LAMA/death, complications (IVH, BPD, NEC, Sepsis)</td></tr>
-        </table>
-      </div>
-      <div class="box box-blue">
-        The proforma is comprehensive and captures outcomes (Section J) — allows secondary analysis of whether OSI correlates with clinical outcomes, not just OI numbers. This adds clinical relevance beyond just a correlation study.
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDES 27-29 -->
-  <div class="slide-card" data-slide="27">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">27–29</span>
-      <span class="slide-title-text">References</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <p>15 references covering key prior studies. Most important for you to know:</p>
-      <ul>
-        <li><strong>Ref 1 (Rawat et al., Neonatology 2015):</strong> OSI r = 0.952; OSI &gt;7.5 → OI &gt;15 (Sens 83%, Spec 100%)</li>
-        <li><strong>Ref 2 (Muniraman et al., JAMA Netw Open 2019):</strong> r = 0.89; strong correlation especially in preterm</li>
-        <li><strong>Ref 3 (Doreswamy et al., Indian Pediatr 2016):</strong> r = 0.91; OSI = 3 &amp; 6.5 for OI 5 &amp; 15 respectively; Indian study, Mysuru</li>
-        <li><strong>Ref 4 (Maneenil et al., Am J Perinatol 2022):</strong> r = 0.90</li>
-        <li><strong>Ref 5 (Bui-Binh-Bao et al., PLoS One 2024):</strong> r = 0.791; OSI 7.45 for OI &gt;15; OSI 9.9 for OI &gt;25</li>
-        <li><strong>Ref 13 (Subramanyam &amp; Lakshmi, J Neonatol 2025):</strong> Indian study; r = 0.82; OI = 1.5 × OSI − 0.097; OSI &gt;5.5 for severe HRF</li>
-        <li><strong>Ref 9 (Sunil &amp; Nithya, JCDR 2021):</strong> Indian NICU (Bengaluru, Karnataka); r = 0.727; AUC = 0.912</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- SLIDE 30 -->
-  <div class="slide-card" data-slide="30">
-    <div class="slide-header" onclick="toggleSlide(this)">
-      <span class="slide-num">30</span>
-      <span class="slide-title-text">Thank You Slide</span>
-      <span class="slide-toggle">▶</span>
-    </div>
-    <div class="slide-body">
-      <p>Briefly summarize: This prospective observational study at KIMS Karad aims to validate OSI as a non-invasive surrogate for OI in ventilated neonates with HRF, which has significant implications for bedside monitoring in Indian NICUs.</p>
-      <div class="box box-green">Invite questions — common ones are in the Q&A section below.</div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════ LITERATURE ═══════════════════════ -->
-<section id="literature">
-  <h2 class="section-title"><span class="section-num">4</span> Key Literature Summary</h2>
-
-  <div class="card">
-    <div class="card-title">📄 Subramanyam &amp; Lakshmi — J Neonatology 2025 (India, Chennai)</div>
-    <span class="tag tag-green">Indian Study</span><span class="tag tag-blue">Prospective</span><span class="tag tag-orange">n=69</span>
-    <ul style="margin-top:0.5rem">
-      <li>Both preterm (78.2%) and term neonates; day 1 of life</li>
-      <li>Mean OI = 6.5 (SD 3.5); Mean OSI = 4.1 (SD 1.9)</li>
-      <li>Pearson r = <strong>0.8</strong> (P &lt; 0.001)</li>
-      <li>Regression: <strong>OI = 1.5 × OSI − 0.097</strong> (R² = 0.746)</li>
-      <li>Bland-Altman: Mean diff 2.39 (95% CI: −1.57 to +6.36); preterm 2.96; term 3.08</li>
-      <li>OSI &gt; 5.5 for severe HRF: AUC = 0.964, <strong>Sens 87.5%, Spec 95%</strong></li>
-      <li>Strong correlation held across preterm, term, shock, PDA, &lt;12h and &gt;12h of life</li>
-      <li>Limitation: Only 2 cases with OI &gt;15 — moderate/severe grouped together</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <div class="card-title">📄 Bui-Binh-Bao et al. — PLoS One 2024 (Vietnam)</div>
-    <span class="tag tag-blue">Prospective</span><span class="tag tag-orange">n=123</span><span class="tag tag-purple">Bland-Altman</span>
-    <ul style="margin-top:0.5rem">
-      <li>Median GA 35 wk; Median birth weight 2300 g</li>
-      <li>Median OI 7.3; Median OSI 5.1</li>
-      <li>Pearson r = <strong>0.791</strong> (P &lt; 0.001)</li>
-      <li>Regression: <strong>OI = 0.833 + 1.405 × OSI</strong></li>
-      <li>Bland-Altman: 94.3% within limits; mean diff 3.3 (95% CI: −5.1 to +11.8)</li>
-      <li>OSI 7.45 → OI &gt;15: Sens 100%, Spec 87.4% (AUC 0.955)</li>
-      <li>OSI 9.9 → OI &gt;25: Sens 100%, Spec 87.4% (AUC 0.92)</li>
-      <li>Resource-constrained LMIC context — directly comparable to Indian NICUs</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <div class="card-title">📄 Doreswamy et al. — Indian Pediatr 2016 (Mysuru, India)</div>
-    <span class="tag tag-green">Indian Study</span><span class="tag tag-orange">n=54</span>
-    <ul style="margin-top:0.5rem">
-      <li>Prospective; JSS Medical College, Mysuru (Karnataka)</li>
-      <li>Pearson r = <strong>0.91</strong> (P &lt; 0.001)</li>
-      <li>HFOV subgroup: r = 0.96; Conventional ventilation: r = 0.95</li>
-      <li>Regression: OSI = 1.6 + 0.4 × OI</li>
-      <li>OSI cutoffs: OSI 2.9 → OI &lt;5 (Mild), OSI 3.0 → OI 5–15 (Moderate), OSI 6.5 → OI &gt;15 (Severe)</li>
-      <li>Sensitivity 100%, Specificity 93.7% for OI &gt;15</li>
-      <li>Minimum SpO₂ 70% (one patient) — SpO₂ cutoff &lt;98% important</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <div class="card-title">📄 Sunil B &amp; Nithya E — JCDR 2021 (Bengaluru, India)</div>
-    <span class="tag tag-green">Indian Study</span><span class="tag tag-orange">n=50</span>
-    <ul style="margin-top:0.5rem">
-      <li>KIMS Hospital Bengaluru; December 2016 – July 2018</li>
-      <li>Pearson r = <strong>0.727</strong> (P &lt; 0.01)</li>
-      <li>AUC = 0.912; OSI cutoff &gt;5.4; Sens 97.37%, Spec 75%</li>
-      <li>86% had HMD (hyaline membrane disease)</li>
-      <li>OI was ≤5 in 26%, 5.1–15 in 74%, none &gt;15</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <div class="card-title">📊 Cross-Study Comparison Table</div>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Study</th><th>N</th><th>r</th><th>Setting</th><th>OSI Cutoff (OI&gt;15)</th><th>Sensitivity</th><th>Specificity</th></tr>
-        <tr><td>Rawat 2015</td><td>—</td><td>0.952</td><td>USA</td><td>&gt;7.5</td><td>83%</td><td>100%</td></tr>
-        <tr><td>Doreswamy 2016</td><td>54</td><td>0.91</td><td>India</td><td>6.5</td><td>100%</td><td>93.7%</td></tr>
-        <tr><td>Muniraman 2019</td><td>—</td><td>0.89</td><td>USA</td><td>—</td><td>—</td><td>—</td></tr>
-        <tr><td>Sunil &amp; Nithya 2021</td><td>50</td><td>0.727</td><td>India</td><td>&gt;5.4</td><td>97.4%</td><td>75%</td></tr>
-        <tr><td>Maneenil 2022</td><td>—</td><td>0.90</td><td>Thailand</td><td>—</td><td>—</td><td>—</td></tr>
-        <tr><td>Bui-Binh-Bao 2024</td><td>123</td><td>0.791</td><td>Vietnam</td><td>7.45</td><td>100%</td><td>87.4%</td></tr>
-        <tr><td>Subramanyam 2025</td><td>69</td><td>0.82</td><td>India</td><td>&gt;5.5</td><td>87.5%</td><td>95%</td></tr>
-      </table>
-    </div>
-    <div class="box box-blue" style="margin-top:0.6rem">The range of OSI cutoffs for OI &gt;15 (5.4–7.5) reflects different populations, gestational ages, and severity distributions. Your study will contribute an Indian tertiary NICU-specific cutoff.</div>
-  </div>
-</section>
-
-<!-- ═══════════════════════ STATISTICS ═══════════════════════ -->
-<section id="stats">
-  <h2 class="section-title"><span class="section-num">5</span> Statistical Methods — Explained</h2>
-
-  <div class="card">
-    <div class="card-title">📊 Pearson Correlation (r)</div>
-    <ul>
-      <li>Measures <strong>strength and direction</strong> of linear relationship between OI and OSI</li>
-      <li>r = +1: perfect positive linear correlation</li>
-      <li>r = 0: no linear correlation</li>
-      <li>r = −1: perfect negative correlation</li>
-      <li>P-value: tells you if r is statistically significant (P &lt; 0.05 = significant)</li>
-      <li>Assumption: both variables approximately normally distributed; parametric</li>
-    </ul>
-    <div class="box box-orange">
-      <strong>Pitfall to avoid:</strong> High r does not mean OI and OSI are interchangeable. It means they increase/decrease together. A systematic offset (OI consistently = OSI + 3) would give high r but poor clinical equivalence. That's why Bland-Altman is needed.
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">📈 Linear Regression</div>
-    <ul>
-      <li>Develops an equation: <strong>OI = a + b × OSI</strong></li>
-      <li>'a' = Y-intercept (OI when OSI = 0); 'b' = slope (change in OI per unit OSI)</li>
-      <li>R² = proportion of variance in OI explained by OSI (e.g., R² = 0.746 → OSI explains 74.6% of variation in OI)</li>
-      <li>Allows you to estimate OI from a measured OSI — useful bedside tool</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <div class="card-title">📉 ROC Curve &amp; AUC</div>
-    <ul>
-      <li>Used to find optimal OSI cutoff to detect severe HRF (OI &gt; 15 or &gt; 25)</li>
-      <li>Plots Sensitivity (y-axis) vs. 1-Specificity (x-axis) at every possible threshold</li>
-      <li>Optimal cutoff: point on curve closest to top-left (maximize both Sens and Spec)</li>
-      <li><strong>AUC interpretation:</strong> 0.5 = random chance; 0.7–0.8 = acceptable; 0.8–0.9 = excellent; &gt;0.9 = outstanding</li>
-      <li>AUC from literature: 0.912–0.964 — outstanding diagnostic accuracy</li>
-    </ul>
-    <div class="table-wrap" style="margin-top:0.5rem">
-      <table>
-        <tr><th>Term</th><th>Definition</th><th>Why it matters clinically</th></tr>
-        <tr><td>Sensitivity</td><td>True positive rate (detects true severe HRF)</td><td>High = fewer missed cases (important for safety)</td></tr>
-        <tr><td>Specificity</td><td>True negative rate (correctly rules out mild HRF)</td><td>High = fewer unnecessary escalations</td></tr>
-        <tr><td>PPV</td><td>Prob severe HRF if OSI positive</td><td>Low PPV = many false alarms in low-prevalence settings</td></tr>
-        <tr><td>NPV</td><td>Prob not severe HRF if OSI negative</td><td>High NPV = OSI reliably rules out severity</td></tr>
-      </table>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">📐 Bland-Altman Analysis</div>
-    <ul>
-      <li>Gold standard for assessing <strong>agreement between two measurement methods</strong></li>
-      <li>Plots: X-axis = Mean of OI &amp; OSI; Y-axis = Difference (OI − OSI)</li>
-      <li>Mean difference = systematic bias (ideally close to zero)</li>
-      <li>95% limits of agreement = mean diff ± 1.96 × SD</li>
-      <li>Bui-Binh-Bao: mean diff 3.3 (95% CI: −5.1 to +11.8); 94.3% agreement</li>
-      <li>Subramanyam: mean diff 2.39 (95% CI: −1.57 to +6.36)</li>
-    </ul>
-    <div class="box box-purple">
-      A positive mean difference (OI − OSI &gt; 0) means OI consistently higher than OSI — expected, since PaO₂ is typically lower than SpO₂ numerically in the normal range, so OI &gt; OSI when both calculated from the same MAP and FiO₂.
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════ Q&A ═══════════════════════ -->
-<section id="qa">
-  <h2 class="section-title"><span class="section-num">6</span> Predicted Q &amp; A</h2>
-  <div class="tip-strip">Tap any question to reveal the answer. These are the most likely cross-questions from examiners and faculty.</div>
-
-  <span class="expand-btn" onclick="expandAllQA()">Expand All Q&amp;As</span>
-
-  <!-- CONCEPTUAL -->
-  <div style="margin:0.8rem 0 0.4rem; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-muted);">Conceptual / Physiology</div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>Why use OI instead of P/F ratio to assess HRF severity in neonates?</div>
-    <div class="qa-a">OI incorporates MAP (mean airway pressure), reflecting the intensity of ventilatory support required to achieve a given PaO₂. P/F ratio ignores ventilator support — a neonate achieving adequate oxygenation on high MAP looks better on P/F than on OI, which would show the true severity. OI is therefore a more accurate indicator of lung disease severity and ventilatory burden. PALICC guidelines and neonatal practice use OI for clinical decision-making (HFOV criteria, iNO initiation, ECMO candidacy).</div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>Why does OSI work physiologically as a substitute for OI?</div>
-    <div class="qa-a">In the middle portion of the oxygen-hemoglobin dissociation curve (SpO₂ approximately 70–98%), SpO₂ is linearly related to PaO₂. Most ventilated neonates requiring respiratory support operate in this range. Therefore, substituting SpO₂ for PaO₂ in the OI formula — using the same MAP and FiO₂ — produces an index (OSI) that tracks OI reliably. The linear relationship breaks down above SpO₂ 98% (plateau effect) — making OSI unreliable at near-normal SpO₂ values.</div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>What is the plateau effect of OSI? What is its clinical significance?</div>
-    <div class="qa-a">When SpO₂ approaches 100%, the oxyhemoglobin dissociation curve flattens — a large increase in PaO₂ corresponds to only a tiny increase in SpO₂. This means OSI may not rise proportionally as disease severity increases (high OI with high PaO₂ demand), while SpO₂ stays near 100%. OSI therefore underestimates severity in neonates with near-normal saturation. Clinically, OSI is only valid when SpO₂ &lt; 98%. In practice, most neonates on mechanical ventilation for HRF have SpO₂ well below 100%, so this limitation is often theoretical but must be acknowledged.</div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>How does fetal hemoglobin (HbF) affect the OSI-OI relationship?</div>
-    <div class="qa-a">HbF has a higher oxygen affinity than adult Hb (HbA) — it binds O₂ more tightly, causing a left-shift in the O₂-Hb dissociation curve. This means for the same PaO₂, HbF achieves a higher SpO₂ than HbA would. In preterm neonates (who have predominantly HbF), SpO₂ is relatively higher for a given PaO₂ compared to term infants (who are transitioning to HbA). This may cause OSI to slightly underestimate OI in preterm vs. term neonates. Studies by Bui-Binh-Bao and Subramanyam found the correlation remained strong in both groups (r ≥ 0.79–0.8), suggesting the clinical impact is limited but it's a real confounder to acknowledge.</div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>Why are extreme preterm neonates (&lt;28 weeks) excluded?</div>
-    <div class="qa-a">Extreme preterm neonates have unique physiology: predominantly HbF, extremely compliant chest walls, surfactant-deficient lungs with high vulnerability to volutrauma, and different response to conventional ventilation. Including them would require specialized ventilation modes (often HFOV as primary, not rescue) and their oxygen dissociation curve behavior differs significantly. Furthermore, managing them requires highly specialized expertise and their outcomes data would need separate analysis. Excluding them makes the study population more homogeneous and the results more clinically applicable to the 28–37+ week gestational age range seen most commonly in Indian tertiary NICUs.</div>
-  </div>
-
-  <!-- METHODOLOGY -->
-  <div style="margin:1rem 0 0.4rem; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-muted);">Study Design / Methodology</div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>Why is a prospective design better than retrospective for this study?</div>
-    <div class="qa-a">
-      <ul>
-        <li><strong>Simultaneous sampling:</strong> In retrospective data, SpO₂ and ABG may have been collected minutes apart; ventilator settings could have changed. Prospective design ensures SpO₂ is recorded exactly 30 seconds before ABG — true simultaneous pairing.</li>
-        <li><strong>Standardized protocol:</strong> SpO₂ probe site (pre-ductal), SpO₂ stability criteria, sample handling — all controlled prospectively.</li>
-        <li><strong>Completeness:</strong> Retrospective data often has missing values (SpO₂ not recorded at time of ABG, MAP not documented). Prospective data collection minimizes this.</li>
-        <li>Most prior studies (Rawat, Muniraman, Maneenil) are retrospective — this is a key strength of our study.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>Why was consecutive sampling used? Why not random sampling?</div>
-    <div class="qa-a">Consecutive sampling enrolls every eligible neonate in sequence until target N is reached. This is appropriate here because: (1) The study population is a clinical convenience sample from a single NICU — random sampling is not feasible. (2) Consecutive sampling reduces selection bias compared to convenience sampling. (3) The sample size is relatively small and defined — random sampling from a larger pool would require a larger population frame, which is impractical in a prospective study. The limitation is that findings are specific to this NICU's case mix and may not generalize to all Indian NICUs.</div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>Why only one paired sample per neonate? Some studies use multiple serial samples.</div>
-    <div class="qa-a">Multiple samples from the same neonate violate the statistical assumption of independence of observations. Using 5–9 paired samples per neonate (as Muniraman et al. did) inflates sample size artificially and introduces within-subject correlation that can bias Pearson correlation upward. Each neonate's clinical condition changes over time (improving or worsening) — serial samples would confound the cross-sectional correlation analysis. One sample per neonate ensures each data point is truly independent, giving a valid Pearson r. Additionally, individual hemoglobin concentration is constant per neonate — multiple samples don't add new biological information and are more invasive.</div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>Why is pre-ductal SpO₂ used and not post-ductal?</div>
-    <div class="qa-a">Pre-ductal SpO₂ (measured at right wrist or hand) reflects blood oxygen saturation <em>before</em> the ductus arteriosus. In conditions with right-to-left ductal shunting (e.g., PPHN), deoxygenated blood from the pulmonary circuit enters the systemic circulation through the PDA, resulting in lower post-ductal SpO₂ independent of lung gas exchange. Pre-ductal SpO₂ more accurately reflects the pulmonary oxygenation status and is consistent with most prior studies. Post-ductal values would underestimate OSI in PPHN cases, introducing systematic error.</div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>How was sample size calculated? Justify the parameters chosen.</div>
-    <div class="qa-a">
-      Fisher's Z transform method: N = [(Zα + Zβ)/C]² + 3, where C = 0.5 × ln[(1+r)/(1−r)].
-      <ul>
-        <li><strong>r = 0.5:</strong> Conservative estimate — actual studies show r ≥ 0.73–0.91, but r = 0.5 is used to power the study for worst-case clinically meaningful correlation.</li>
-        <li><strong>α = 0.05 (two-tailed):</strong> Standard statistical threshold; two-tailed because we had no prior reason to expect OI &gt; OSI specifically.</li>
-        <li><strong>Power = 95% (β = 0.05):</strong> Higher than conventional 80% power — chosen because underestimating OSI utility has direct patient impact; reduces Type II error.</li>
-        <li>Result: N = 46, targeting 46–55 for subgroup analysis across 3 gestational age groups.</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- STATISTICS -->
-  <div style="margin:1rem 0 0.4rem; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-muted);">Statistics</div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>Correlation vs agreement — what's the difference? Why does it matter?</div>
-    <div class="qa-a">
-      <strong>Correlation (Pearson r)</strong> measures whether two variables move in the same direction linearly. Two methods can be highly correlated (r = 0.95) but one consistently overestimates the other by a fixed amount — they track together but aren't equivalent.<br><br>
-      <strong>Agreement (Bland-Altman)</strong> asks whether the two methods give the same numerical value in individual patients — can one be substituted for the other clinically?<br><br>
-      Example: If OI is always exactly 3 units higher than OSI, they correlate perfectly (r=1) but don't agree. In this case, using the regression equation OI = 1.5 × OSI − 0.097 bridges the gap. This distinction matters because clinical decision-making (HFOV threshold at OI 15) requires numerical accuracy, not just directional tracking.
-    </div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>What does AUC of 0.964 mean practically?</div>
-    <div class="qa-a">AUC (Area Under the ROC Curve) of 0.964 means that if you randomly selected one neonate with severe HRF (OI &gt;15) and one without, the OSI correctly identifies which has severe HRF 96.4% of the time. AUC &gt; 0.9 is considered "outstanding" diagnostic accuracy. In practical terms, the OSI cutoff of &gt;5.5 (Subramanyam 2025) detected severe HRF with 87.5% sensitivity and 95% specificity — meaning only 12.5% of severe cases were missed (false negatives) and only 5% of mild/moderate cases were incorrectly flagged as severe.</div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>What is the clinical significance of the OSI cutoff varying between studies (5.4 to 7.5)?</div>
-    <div class="qa-a">The varying cutoffs reflect:
-      <ul>
-        <li>Different severity distributions — if a study has few severe cases, the optimal cutoff may be set more conservatively.</li>
-        <li>Different SpO₂ monitoring sites (pre-ductal vs post-ductal) and equipment.</li>
-        <li>Different gestational age distributions — HbF vs HbA shifts the SpO₂/PaO₂ relationship.</li>
-        <li>Different ventilation modes (conventional vs HFOV) affect MAP differently.</li>
-      </ul>
-      This is exactly why your study is needed — to derive a population-specific cutoff for your NICU in Karad, which may differ from a Chennai or Mysuru tertiary center. One study's cutoff cannot be blindly applied to another NICU.
-    </div>
-  </div>
-
-  <!-- CLINICAL -->
-  <div style="margin:1rem 0 0.4rem; font-size:0.75rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-muted);">Clinical / Practical</div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>If OSI correlates well with OI, can we completely replace ABG-based OI monitoring?</div>
-    <div class="qa-a">No, not completely. While OSI is a reliable <strong>surrogate</strong>, there are situations where ABG cannot be replaced:
-      <ul>
-        <li>PaCO₂ monitoring (OSI gives no information on ventilation, only oxygenation)</li>
-        <li>pH and base excess — critical for acid-base management decisions</li>
-        <li>When SpO₂ is unreliable (&gt;98%, poor perfusion, artifact, dyshaemoglobinaemias)</li>
-        <li>Before major clinical escalations (iNO, HFOV, ECMO) — direct OI should still be confirmed</li>
-        <li>When a systematic discrepancy is suspected (e.g., anaemia causing falsely high SpO₂)</li>
-      </ul>
-      The realistic use case: OSI for <strong>continuous, real-time monitoring between ABG measurements</strong>; ABG when specific values needed or clinical decisions require accuracy.
-    </div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>What factors can cause OSI to overestimate or underestimate OI?</div>
-    <div class="qa-a">
-      <strong>OSI overestimates OI (OSI > OI):</strong>
-      <ul>
-        <li>Anemia — hemoglobin carries less O₂ but SpO₂ reports % saturation, not absolute O₂; pulse oximeter reads normal saturation despite inadequate O₂ delivery.</li>
-        <li>MetHb/COHb — pulse oximeters cannot distinguish — false high SpO₂.</li>
-      </ul>
-      <strong>OSI underestimates OI (OSI &lt; OI):</strong>
-      <ul>
-        <li>High SpO₂ near 100% — plateau effect; OI may be high despite normal SpO₂.</li>
-        <li>Polycythemia — increased O₂-carrying capacity could theoretically affect this relationship.</li>
-        <li>Shifts in O₂-Hb curve: acidosis, fever, high PaCO₂ cause right-shift (Bohr effect) → lower SpO₂ for same PaO₂ → higher OSI for same OI.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>What is the relevance of this study to resource-limited settings like Indian NICUs?</div>
-    <div class="qa-a">
-      <ul>
-        <li>India has ~8.7 million preterm births annually (largest globally); neonatal respiratory failure is a leading cause of NICU admission and mortality.</li>
-        <li>Many Level II/III NICUs in India have pulse oximeters but limited 24/7 ABG analyzer access, frequent consumable shortages, or cost constraints.</li>
-        <li>OSI requires only MAP from ventilator + SpO₂ from pulse oximeter — both universally available.</li>
-        <li>Validated OSI cutoffs would allow: continuous severity monitoring, earlier detection of worsening, rational timing of ABG sampling (only when OSI suggests severity change), and potential cost reduction.</li>
-        <li>Indian studies (Doreswamy 2016, Sunil &amp; Nithya 2021, Subramanyam 2025) provide culturally and resource-contextually relevant validation — your study adds KIMS Karad / Maharashtra data to this growing Indian evidence base.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>What are the limitations of your study?</div>
-    <div class="qa-a">
-      <ul>
-        <li><strong>Single-center study</strong> — KIMS Karad only; may not generalize to other NICUs with different patient mix.</li>
-        <li><strong>Small sample size</strong> (46–55) — limits power for subgroup analyses (e.g., by diagnosis, by gestational age group).</li>
-        <li><strong>Plateau effect</strong> — OSI unreliable when SpO₂ ≥ 98%; such patients excluded but limits applicability to milder cases who are improving.</li>
-        <li><strong>Exclusion of extreme preterm</strong> (&lt;28 wk) — a population with high HRF burden is unstudied.</li>
-        <li><strong>Confounders not studied</strong> — blood transfusion, HbF levels, hypothermia, iNO use, anemia may affect SpO₂/PaO₂ relationship and are not adjusted for.</li>
-        <li><strong>No HFOV subgroup analysis</strong> — MAP is calculated differently on HFOV; OSI/OI relationship may differ.</li>
-        <li><strong>Outcomes not yet linked</strong> — study correlates two indices; whether using OSI-guided management improves outcomes needs future RCT evidence.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>Why was r = 0.8 used for the expected correlation in sample size calculation vs. the 0.5 in your study?</div>
-    <div class="qa-a">The Subramanyam et al. (Chennai) study used r = 0.5 as a conservative estimate for sample size calculation to ensure adequate power even if the actual correlation turns out weaker than prior literature suggests. Using r = 0.8 (actual expected value from Doreswamy etc.) would dramatically reduce sample size (N ~11) — underpowering for subgroup analyses. By using r = 0.5, they calculated N = 46, then targeted 46–55 for subgroup breakdowns by gestational age. This is sound methodological practice — overpower slightly to ensure robustness of subgroup findings.</div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>What is the difference between sensitivity and specificity in the context of this study?</div>
-    <div class="qa-a">
-      In this study, the ROC analysis asks: at a specific OSI cutoff, how well does OSI identify neonates with OI &gt;15 (severe HRF)?<br><br>
-      <strong>Sensitivity</strong> = of all neonates who truly have OI &gt;15, what % does OSI correctly flag? High sensitivity = fewer missed cases of severe disease. Critical for safety — you don't want to miss a neonate who needs escalation.<br><br>
-      <strong>Specificity</strong> = of all neonates who truly have OI ≤15, what % does OSI correctly identify as not-severe? High specificity = fewer false alarms. Important for resource use — you don't want to escalate unnecessarily.<br><br>
-      The ideal cutoff maximizes both. Subramanyam 2025: OSI &gt;5.5 → Sens 87.5%, Spec 95% (excellent specificity, acceptable sensitivity). Bui-Binh-Bao 2024: OSI &gt;7.45 → Sens 100%, Spec 87.4% (perfect sensitivity, good specificity).
-    </div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>Your study has only 46–55 neonates. Isn't the sample size too small?</div>
-    <div class="qa-a">The sample size of 46 is calculated to be statistically sufficient for the primary objective (Pearson correlation) at 95% power and α = 0.05. For correlation studies, smaller samples are often adequate — the key is adequate power, not absolute size. However, the sample is increased to 46–55 specifically to allow subgroup analyses across 3 gestational age groups. Subramanyam et al. (2025) validated similar findings with N = 69, and Sunil &amp; Nithya (2021) with N = 50 — both comparable. Larger samples would be needed to develop NICU-specific normative data or for multivariable regression including confounders.</div>
-  </div>
-
-  <div class="qa-card">
-    <div class="qa-q" onclick="toggleQA(this)"><span class="qa-icon">Q</span>How is MAP measured during different ventilation modes?</div>
-    <div class="qa-a">MAP (Mean Airway Pressure) reflects the average pressure applied to the airways throughout the respiratory cycle. In <strong>conventional ventilation (SIMV/AC):</strong> MAP = [PIP × TI + PEEP × TE] / (TI + TE); read directly from ventilator display. In <strong>HFOV:</strong> MAP = set mean airway pressure (directly set and displayed). In <strong>CPAP:</strong> MAP ≈ set CPAP pressure. For this study, MAP is taken directly from the ventilator display at the time of sampling — standardized for both samples. The key consideration: MAP on HFOV is typically higher than conventional ventilation for equivalent lung protection, which affects OI and OSI calculation comparably.</div>
-  </div>
-</section>
-
-<!-- ═══════════════════════ CHEATSHEET ═══════════════════════ -->
-<section id="cheatsheet">
-  <h2 class="section-title"><span class="section-num">7</span> Quick Reference Cheatsheet</h2>
-
-  <div class="tip-strip"><strong>Print or screenshot this section</strong> for last-minute revision before your presentation.</div>
-
-  <div class="card">
-    <div class="card-title">🔢 Numbers to Remember</div>
-    <div class="cheat-grid">
-      <div class="cheat-item">
-        <div class="ci-label">Incidence of HRF</div>
-        <div class="ci-val">7–8%</div>
-        <div class="ci-note">All live births; 30% preterm</div>
-      </div>
-      <div class="cheat-item">
-        <div class="ci-label">Sample Size (Your Study)</div>
-        <div class="ci-val">46–55</div>
-        <div class="ci-note">r=0.5, α=0.05, power=95%</div>
-      </div>
-      <div class="cheat-item">
-        <div class="ci-label">r (Subramanyam 2025)</div>
-        <div class="ci-val">0.82</div>
-        <div class="ci-note">P &lt; 0.001; n=69; India</div>
-      </div>
-      <div class="cheat-item">
-        <div class="ci-label">r (Doreswamy 2016)</div>
-        <div class="ci-val">0.91</div>
-        <div class="ci-note">India; JSS Mysuru</div>
-      </div>
-      <div class="cheat-item">
-        <div class="ci-label">OSI cutoff (Subramanyam)</div>
-        <div class="ci-val">&gt; 5.5</div>
-        <div class="ci-note">AUC 0.964; Sens 87.5%, Spec 95%</div>
-      </div>
-      <div class="cheat-item">
-        <div class="ci-label">OSI cutoff (Bui-Binh-Bao)</div>
-        <div class="ci-val">7.45</div>
-        <div class="ci-note">For OI &gt;15; Sens 100%, Spec 87.4%</div>
-      </div>
-      <div class="cheat-item">
-        <div class="ci-label">OSI cutoff (Rawat 2015)</div>
-        <div class="ci-val">&gt; 7.5</div>
-        <div class="ci-note">Sens 83%, Spec 100%</div>
-      </div>
-      <div class="cheat-item">
-        <div class="ci-label">Bland-Altman mean diff</div>
-        <div class="ci-val">2.39–3.3</div>
-        <div class="ci-note">OI consistently higher than OSI</div>
-      </div>
-      <div class="cheat-item">
-        <div class="ci-label">AUC (Sunil &amp; Nithya)</div>
-        <div class="ci-val">0.912</div>
-        <div class="ci-note">Outstanding diagnostic accuracy</div>
-      </div>
-      <div class="cheat-item">
-        <div class="ci-label">SpO₂ upper limit for OSI</div>
-        <div class="ci-val">98%</div>
-        <div class="ci-note">Above this → plateau effect</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">🔖 Key Regression Equations</div>
-    <div class="formula-box">
-      <div class="label">Subramanyam 2025 (India, n=69)</div>
-      <div class="eq">OI = 1.5 × OSI − 0.097  (r=0.82, R²=0.746)</div>
-    </div>
-    <div class="formula-box">
-      <div class="label">Bui-Binh-Bao 2024 (Vietnam, n=123)</div>
-      <div class="eq">OI = 0.833 + 1.405 × OSI  (r=0.791)</div>
-    </div>
-    <div class="formula-box">
-      <div class="label">Doreswamy 2016 (India, n=54)</div>
-      <div class="eq">OSI = 1.6 + 0.4 × OI  (r=0.91)</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">⚠️ Key Points to Emphasize</div>
-    <ul>
-      <li>OSI is a <strong>surrogate</strong>, not a replacement — ABG still needed for pH, PaCO₂, acid-base</li>
-      <li>Pre-ductal SpO₂, stable for 30 sec, taken simultaneously with ABG</li>
-      <li>SpO₂ must be &lt;98% for OSI to be valid (plateau effect)</li>
-      <li>Correlation ≠ Agreement — both Pearson r AND Bland-Altman needed</li>
-      <li>Indian NICUs need Indian data — your study fills a gap in Maharashtra-specific evidence</li>
-      <li>CHD excluded — intracardiac shunting distorts O₂ saturation independent of lung function</li>
-      <li>R² = 0.746 → OSI explains 74.6% of OI variability — room for other confounders</li>
-      <li>Consecutive sampling ensures representation across diagnoses without selection bias</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <div class="card-title">📚 Indian Studies to Cite (Important for Your Context)</div>
-    <div class="table-wrap">
-      <table>
-        <tr><th>Study</th><th>Journal</th><th>Year</th><th>City</th><th>Key Result</th></tr>
-        <tr><td>Doreswamy et al.</td><td>Indian Pediatr</td><td>2016</td><td>Mysuru, Karnataka</td><td>r=0.91; OSI 6.5 for OI &gt;15</td></tr>
-        <tr><td>Sunil &amp; Nithya</td><td>JCDR</td><td>2021</td><td>Bengaluru, Karnataka</td><td>r=0.727; AUC=0.912</td></tr>
-        <tr><td>Subramanyam &amp; Lakshmi</td><td>J Neonatology</td><td>2025</td><td>Chennai, Tamil Nadu</td><td>r=0.82; OSI &gt;5.5 for severe HRF</td></tr>
-      </table>
-    </div>
-    <div class="box box-green">Your study will be the first from Maharashtra and among the first from a Tier-2 city NICU — adds geographic representation to Indian neonatal data.</div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">🧠 One-Line Answers for Rapid Fire</div>
-    <ul style="font-size:0.85rem">
-      <li><strong>OI formula:</strong> (FiO₂ × MAP × 100) / PaO₂</li>
-      <li><strong>OSI formula:</strong> (FiO₂ × MAP × 100) / SpO₂</li>
-      <li><strong>OI cutoff for severe HRF:</strong> &gt;25; very severe &gt;40</li>
-      <li><strong>Why OI &gt; P/F:</strong> OI includes MAP (ventilatory support intensity)</li>
-      <li><strong>Why pre-ductal SpO₂:</strong> Avoids ductal shunting artifact in PPHN</li>
-      <li><strong>Why OSI unreliable at SpO₂ &gt;98%:</strong> Plateau of O₂-Hb dissociation curve</li>
-      <li><strong>Why CHD excluded:</strong> Intracardiac shunting causes hypoxemia unrelated to lung disease</li>
-      <li><strong>Bland-Altman vs Pearson:</strong> B-A tests agreement; Pearson tests correlation</li>
-      <li><strong>Fisher's Z transform:</strong> Sample size calculation method for correlation studies</li>
-      <li><strong>HbF effect:</strong> Higher O₂ affinity → left shift → higher SpO₂ per PaO₂ in preterm</li>
-      <li><strong>Plateau effect fix:</strong> Use OSI only when SpO₂ &lt;98%</li>
-      <li><strong>AUC &gt;0.9:</strong> Outstanding diagnostic test</li>
-      <li><strong>Study design strength:</strong> Prospective, simultaneous sampling, 1 pair/neonate</li>
-    </ul>
-  </div>
+<div class="card">
+  <div class="ct">🔖 Regression Equations</div>
+  <div class="fm"><div class="fl">Subramanyam 2025 (India, n=69)</div><div class="fe">OI = 1.5 × OSI − 0.097</div><div class="fn">r=0.82, R²=0.746</div></div>
+  <div class="fm"><div class="fl">Bui-Binh-Bao 2024 (Vietnam, n=123)</div><div class="fe">OI = 0.833 + 1.405 × OSI</div><div class="fn">r=0.791</div></div>
+  <div class="fm"><div class="fl">Doreswamy 2016 (India, n=54)</div><div class="fe">OSI = 1.6 + 0.4 × OI</div><div class="fn">r=0.91</div></div>
+</div>
+
+<div class="card">
+  <div class="ct">⚡ One-Line Rapid Fire</div>
+  <div class="ol"><strong>OI formula:</strong><span>(FiO₂ × MAP × 100) / PaO₂</span></div>
+  <div class="ol"><strong>OSI formula:</strong><span>(FiO₂ × MAP × 100) / SpO₂</span></div>
+  <div class="ol"><strong>Severe HRF:</strong><span>OI &gt;25 | Very severe OI &gt;40</span></div>
+  <div class="ol"><strong>OI vs P/F ratio:</strong><span>OI includes MAP — reflects ventilatory support intensity</span></div>
+  <div class="ol"><strong>Pre-ductal SpO₂:</strong><span>Avoids ductal shunting artifact in PPHN</span></div>
+  <div class="ol"><strong>Plateau effect:</strong><span>SpO₂ &gt;98% → OSI unreliable (flat part of O₂-Hb curve)</span></div>
+  <div class="ol"><strong>CHD excluded:</strong><span>Intracardiac shunting → hypoxemia unrelated to lung disease</span></div>
+  <div class="ol"><strong>Bland-Altman vs Pearson:</strong><span>B-A = agreement | Pearson = correlation direction/strength</span></div>
+  <div class="ol"><strong>Fisher's Z transform:</strong><span>Sample size calculation method for correlation studies</span></div>
+  <div class="ol"><strong>HbF effect:</strong><span>Higher O₂ affinity → left shift → higher SpO₂ per PaO₂ in preterm</span></div>
+  <div class="ol"><strong>AUC &gt;0.9:</strong><span>Outstanding diagnostic accuracy</span></div>
+  <div class="ol"><strong>Consecutive sampling:</strong><span>All eligible enrolled sequentially — reduces selection bias</span></div>
+  <div class="ol"><strong>Why r=0.5:</strong><span>Conservative estimate — worst-case power; allows subgroup analysis</span></div>
+  <div class="ol"><strong>Your study's contribution:</strong><span>First OI/OSI validation from Maharashtra / KIMS Karad NICU</span></div>
+</div>
+
+<div class="card">
+  <div class="ct">🇮🇳 Indian Studies — Cite These</div>
+  <div class="tw"><table><tr><th>Study</th><th>Journal</th><th>Year</th><th>City</th><th>r</th></tr><tr><td>Doreswamy et al.</td><td>Indian Pediatr</td><td>2016</td><td>Mysuru, KA</td><td>0.91</td></tr><tr><td>Sunil &amp; Nithya</td><td>JCDR</td><td>2021</td><td>Bengaluru, KA</td><td>0.727</td></tr><tr><td>Subramanyam &amp; Lakshmi</td><td>J Neonatol</td><td>2025</td><td>Chennai, TN</td><td>0.82</td></tr></table></div>
+  <div class="box bg" style="margin-top:8px">Your study = first from Maharashtra. Adds geographic diversity to Indian neonatal evidence base.</div>
+</div>
 </section>
 
 </main>
-
-<footer>
-  <p>Compiled for Dr. Rhea Alex, JR 1 Paediatrics, KIMS Karad · MD Paediatrics Study Guide</p>
-  <p style="margin-top:0.3rem">Sources: Subramanyam &amp; Lakshmi 2025 · Bui-Binh-Bao et al. 2024 · Doreswamy et al. 2016 · Sunil &amp; Nithya 2021</p>
-</footer>
-
+<footer>Compiled for Dr. Rhea Alex · JR 1 Paediatrics · KIMS Karad<br>Sources: Subramanyam &amp; Lakshmi 2025 · Bui-Binh-Bao et al. 2024 · Doreswamy et al. 2016 · Sunil &amp; Nithya 2021</footer>
+<button class="stb" id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script>
-  // ── SLIDE TOGGLE ──
-  function toggleSlide(header) {
-    const body = header.nextElementSibling;
-    const toggle = header.querySelector('.slide-toggle');
-    body.classList.toggle('open');
-    toggle.classList.toggle('open');
-  }
-
-  function expandAll() {
-    document.querySelectorAll('.slide-body').forEach(b => b.classList.add('open'));
-    document.querySelectorAll('.slide-toggle').forEach(t => t.classList.add('open'));
-  }
-
-  // ── Q&A TOGGLE ──
-  function toggleQA(qEl) {
-    const ans = qEl.nextElementSibling;
-    ans.classList.toggle('open');
-  }
-
-  function expandAllQA() {
-    document.querySelectorAll('.qa-a').forEach(a => a.classList.add('open'));
-  }
-
-  // ── NAV ACTIVE ──
-  function setActive(el) {
-    document.querySelectorAll('.toc a').forEach(a => a.classList.remove('active'));
-    el.classList.add('active');
-  }
-
-  // ── SEARCH ──
-  function doSearch(val) {
-    const query = val.toLowerCase().trim();
-    if (!query) {
-      document.querySelectorAll('.slide-card, .card, .qa-card').forEach(el => {
-        el.classList.remove('search-hidden');
-      });
-      return;
-    }
-    document.querySelectorAll('.slide-card').forEach(el => {
-      const text = el.textContent.toLowerCase();
-      el.classList.toggle('search-hidden', !text.includes(query));
-      if (text.includes(query)) {
-        el.querySelector('.slide-body').classList.add('open');
-        el.querySelector('.slide-toggle').classList.add('open');
-      }
-    });
-    document.querySelectorAll('.qa-card').forEach(el => {
-      const text = el.textContent.toLowerCase();
-      el.classList.toggle('search-hidden', !text.includes(query));
-      if (text.includes(query)) {
-        el.querySelector('.qa-a').classList.add('open');
-      }
-    });
-    document.querySelectorAll('.card').forEach(el => {
-      if (el.closest('.slide-body') || el.closest('.qa-a')) return;
-      const text = el.textContent.toLowerCase();
-      el.classList.toggle('search-hidden', !text.includes(query));
-    });
-  }
-
-  // ── AUTO EXPAND FIRST SLIDE ──
-  document.addEventListener('DOMContentLoaded', () => {
-    const first = document.querySelector('.slide-body');
-    if (first) {
-      first.classList.add('open');
-      first.previousElementSibling.querySelector('.slide-toggle').classList.add('open');
-    }
-  });
+function tgSlide(hd){const bd=hd.nextElementSibling,ar=hd.querySelector('.sarr'),o=bd.classList.contains('o');bd.classList.toggle('o',!o);ar.classList.toggle('o',!o)}
+function exSlides(){document.querySelectorAll('.sbd').forEach(b=>b.classList.add('o'));document.querySelectorAll('.sarr').forEach(a=>a.classList.add('o'))}
+function tgQA(q){q.nextElementSibling.classList.toggle('o')}
+function exQA(){document.querySelectorAll('.qa-a').forEach(a=>a.classList.add('o'))}
+function setT(el){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));el.classList.add('act')}
+function doS(v){const q=v.toLowerCase().trim();if(!q){document.querySelectorAll('.sc,.qa,.card').forEach(e=>e.classList.remove('hidden'));return}document.querySelectorAll('.sc').forEach(e=>{const m=e.textContent.toLowerCase().includes(q);e.classList.toggle('hidden',!m);if(m){e.querySelector('.sbd').classList.add('o');e.querySelector('.sarr').classList.add('o')}});document.querySelectorAll('.qa').forEach(e=>{const m=e.textContent.toLowerCase().includes(q);e.classList.toggle('hidden',!m);if(m)e.querySelector('.qa-a').classList.add('o')})}
+window.addEventListener('scroll',()=>{document.getElementById('stb').classList.toggle('v',scrollY>300)},{passive:true});
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',e=>{e.preventDefault();const tgt=document.querySelector(t.getAttribute('href'));if(tgt){const top=tgt.getBoundingClientRect().top+scrollY-170;window.scrollTo({top,behavior:'smooth'})}}));
+window.addEventListener('DOMContentLoaded',()=>{const f=document.querySelector('.sbd');if(f){f.classList.add('o');f.previousElementSibling.querySelector('.sarr').classList.add('o')}});
 </script>
 </body>
 </html>
